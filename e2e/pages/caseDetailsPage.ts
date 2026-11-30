@@ -80,7 +80,7 @@ export default class CaseDetailsPage {
   }
 
   cas1Card() {
-    return this.serviceCard('Approved premises (CAS1)')
+    return this.serviceCard('Approved Premises (CAS1)')
   }
 
   cas2Card() {
@@ -162,7 +162,7 @@ export default class CaseDetailsPage {
   }
 
   cas3Card() {
-    return this.serviceCard('CAS3 (transitional accommodation)')
+    return this.serviceCard('Transitional accommodation (CAS3)')
   }
 
   private async expectCardStatus(card: Locator, status: string) {

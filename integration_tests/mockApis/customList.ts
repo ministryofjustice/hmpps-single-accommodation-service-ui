@@ -1,12 +1,12 @@
 import type { SuperAgentRequest } from 'superagent'
 import { CaseDto as Case } from '@sas/api'
-import { GetCasesQuery } from '@sas/ui'
+import { GetCasesApiQuery } from '@sas/ui'
 import { queryParameters, stubFor } from './wiremock'
 import apiPaths from '../../server/paths/api'
 import { apiResponseFactory, caseFactory } from '../../server/testutils/factories'
 
 export default {
-  stubGetCustomListCases: (cases: Case[], query: GetCasesQuery): SuperAgentRequest =>
+  stubGetCustomListCases: (cases: Case[], query: GetCasesApiQuery): SuperAgentRequest =>
     stubFor({
       request: {
         method: 'GET',

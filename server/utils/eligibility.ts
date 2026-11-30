@@ -636,7 +636,7 @@ export const cas1StatusCard = ({
   if (isHiddenForFailureReason(serviceResult, ['NOT_IN_PRISON_OR_CAS1_ACCOMMODATION'])) return undefined
 
   return {
-    heading: 'Approved premises (CAS1)',
+    heading: 'Approved Premises (CAS1)',
     ...statusFields(serviceResult),
     hint: hintForCas1Status(serviceResult),
     links: linksForCas1Status(serviceResult),
@@ -658,7 +658,7 @@ export const cas2StatusCard = (
 })
 
 export const cas3StatusCard = ({ serviceResult, cas3Application }: Cas3ServiceResultWrapper): StatusCard => ({
-  heading: 'CAS3 (transitional accommodation)',
+  heading: 'Transitional accommodation (CAS3)',
   ...statusFields(serviceResult),
   hint: hintForCas3Status(serviceResult),
   details: detailsForCas3Status(serviceResult, cas3Application),

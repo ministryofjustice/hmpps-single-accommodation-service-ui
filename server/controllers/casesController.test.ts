@@ -79,7 +79,6 @@ describe('casesController', () => {
     mockReset(casesService)
     mockReset(referralsService)
     mockReset(eligibilityService)
-    mockReset(dutyToReferService)
     mockReset(proposedAddressesService)
     mockReset(accommodationService)
     mockReset(userService)

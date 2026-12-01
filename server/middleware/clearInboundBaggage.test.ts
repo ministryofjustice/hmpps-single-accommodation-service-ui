@@ -1,6 +1,6 @@
 import { context, propagation, trace } from '@opentelemetry/api'
-import { NodeTracerProvider } from '@opentelemetry/sdk-trace-node'
-import { InMemorySpanExporter, SimpleSpanProcessor } from '@opentelemetry/sdk-trace-base'
+import { AsyncLocalStorageContextManager } from '@opentelemetry/context-async-hooks'
+import { InMemorySpanExporter, SimpleSpanProcessor, TracerProvider } from '@opentelemetry/sdk-trace'
 import express from 'express'
 import { ClientRequest } from 'http'
 import request from 'supertest'
@@ -9,7 +9,7 @@ import clearInboundBaggage from './clearInboundBaggage'
 
 describe('clearInboundBaggage', () => {
   const exporter = new InMemorySpanExporter()
-  const provider = new NodeTracerProvider({ spanProcessors: [new SimpleSpanProcessor(exporter)] })
+  const provider = new TracerProvider({ spanProcessors: [new SimpleSpanProcessor({ exporter })] })
   const tracer = provider.getTracer('clear-inbound-baggage-test')
   const hook = createUserLocationCodeRequestHook('https://sas-api.example')
   const app = express()
@@ -43,7 +43,8 @@ describe('clearInboundBaggage', () => {
   })
 
   beforeAll(() => {
-    provider.register()
+    trace.setGlobalTracerProvider(provider)
+    context.setGlobalContextManager(new AsyncLocalStorageContextManager().enable())
   })
 
   beforeEach(() => exporter.reset())

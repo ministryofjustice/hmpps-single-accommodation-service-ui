@@ -1,6 +1,6 @@
 import { context, propagation, trace } from '@opentelemetry/api'
-import { NodeTracerProvider } from '@opentelemetry/sdk-trace-node'
-import { InMemorySpanExporter, SimpleSpanProcessor } from '@opentelemetry/sdk-trace-base'
+import { AsyncLocalStorageContextManager } from '@opentelemetry/context-async-hooks'
+import { InMemorySpanExporter, SimpleSpanProcessor, TracerProvider } from '@opentelemetry/sdk-trace'
 import express from 'express'
 import session from 'express-session'
 import request from 'supertest'
@@ -14,7 +14,7 @@ jest.mock('../../logger')
 
 describe('setUpUserTelemetry', () => {
   const exporter = new InMemorySpanExporter()
-  const provider = new NodeTracerProvider({ spanProcessors: [new SimpleSpanProcessor(exporter)] })
+  const provider = new TracerProvider({ spanProcessors: [new SimpleSpanProcessor({ exporter })] })
   const userService = new UserService(null) as jest.Mocked<UserService>
   const tracer = provider.getTracer('user-telemetry-test')
   let currentUser = { ...user }
@@ -45,7 +45,8 @@ describe('setUpUserTelemetry', () => {
   })
 
   beforeAll(() => {
-    provider.register()
+    trace.setGlobalTracerProvider(provider)
+    context.setGlobalContextManager(new AsyncLocalStorageContextManager().enable())
   })
 
   beforeEach(() => {

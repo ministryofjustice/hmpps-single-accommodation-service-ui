@@ -3,10 +3,11 @@ import {
   flushTelemetry,
   telemetry,
   ModifiableSpan,
+  SpanFilterFn,
+  SpanInfo,
   defaultInstrumentations,
 } from '@ministryofjustice/hmpps-azure-telemetry'
 import { HttpInstrumentation } from '@opentelemetry/instrumentation-http'
-import { SpanFilterFn, SpanInfo } from '@ministryofjustice/hmpps-azure-telemetry/src/main'
 import applicationInfoSupplier from '../applicationInfo'
 import config from '../config'
 import { createUserLocationCodeRequestHook } from './userLocationTelemetry'

@@ -1,17 +1,18 @@
 import { context, propagation, trace, ROOT_CONTEXT } from '@opentelemetry/api'
-import { NodeTracerProvider } from '@opentelemetry/sdk-trace-node'
-import { InMemorySpanExporter, SimpleSpanProcessor } from '@opentelemetry/sdk-trace-base'
+import { AsyncLocalStorageContextManager } from '@opentelemetry/context-async-hooks'
+import { InMemorySpanExporter, SimpleSpanProcessor, TracerProvider } from '@opentelemetry/sdk-trace'
 import { ClientRequest, IncomingMessage } from 'http'
 import { createUserLocationCodeRequestHook } from './userLocationTelemetry'
 
 describe('probation area HTTP request hook', () => {
   const exporter = new InMemorySpanExporter()
-  const provider = new NodeTracerProvider({ spanProcessors: [new SimpleSpanProcessor(exporter)] })
+  const provider = new TracerProvider({ spanProcessors: [new SimpleSpanProcessor({ exporter })] })
   const tracer = provider.getTracer('request-hook-test')
   const hook = createUserLocationCodeRequestHook('https://sas-api.example')
 
   beforeAll(() => {
-    provider.register()
+    trace.setGlobalTracerProvider(provider)
+    context.setGlobalContextManager(new AsyncLocalStorageContextManager().enable())
   })
 
   beforeEach(() => {

@@ -186,11 +186,8 @@
     "typescript": "6.0.3"
   },
   "overrides": {
-    "@playwright/test": "1.65.1",
-    "playwright-core": "1.65.1",
     "@opentelemetry/core@^2": "2.12.1",
     "glob@^13": "14.0.6",
-    "moment": "^2.31.0",
-    "proxy-addr": "2.0.8"
+    "moment": "^2.31.0"
   }
 }

@@ -464,6 +464,8 @@ export const addressTimelineEntry = (
   const housingArrangementChanged = changedFieldNames.includes('accommodationTypeDescription')
   const statusChanged =
     changedFieldNames.includes('verificationStatus') || changedFieldNames.includes('nextAccommodationStatus')
+  const reason = auditRecord.changes.find(change => change.field === 'verificationReason')?.value
+  const reasonValues: TimelineValue[] = reason ? [{ label: 'Reason', value: htmlContent(textBlock(reason)) }] : []
 
   const proposedAddress = fieldValuesToProposedAddress(fieldValues)
   const address = addressLines(proposedAddress.address || {}, 'full').join('\n')
@@ -477,9 +479,12 @@ export const addressTimelineEntry = (
     values = [{ label: 'Address', value: htmlContent(textBlock(address)) }]
     status = proposedAddressStatusTag(displayStatus(proposedAddress))
   } else if (statusChanged) {
-    label = 'Status changed'
-    values = []
+    label = reasonValues.length ? 'Status reason changed' : 'Status changed'
+    values = reasonValues
     status = proposedAddressStatusTag(displayStatus(proposedAddress))
+  } else if (reasonValues.length) {
+    label = 'Status reason changed'
+    values = reasonValues
   } else if (housingArrangementChanged) {
     label = 'Living arrangement changed'
     values = [{ label: 'Housing arrangement', value: textContent(proposedAddress.accommodationType?.description) }]
@@ -493,16 +498,16 @@ export const addressTimelineEntry = (
   return timelineEntry(label, html, auditRecord.commitDate, staffName(auditRecord.authorDetails, currentUsername))
 }
 
-const withoutVerificationReason = (auditRecord: AuditRecordDto): AuditRecordDto => ({
+const withoutEmptyVerificationReason = (auditRecord: AuditRecordDto): AuditRecordDto => ({
   ...auditRecord,
-  changes: auditRecord.changes.filter(change => change.field !== 'verificationReason'),
+  changes: auditRecord.changes.filter(change => change.field !== 'verificationReason' || Boolean(change.value)),
 })
 
 export const addressTimeline = (auditRecords: AuditRecordDto[], currentUsername?: string): TimelineEntry[] => {
   let fieldValues: AuditFieldValues = {}
 
   return auditRecords
-    .map(withoutVerificationReason)
+    .map(withoutEmptyVerificationReason)
     .filter(auditRecord => auditRecord.type !== 'UPDATE' || auditRecord.changes.length > 0)
     .reverse()
     .map(auditRecord => {

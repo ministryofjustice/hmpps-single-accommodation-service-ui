@@ -183,7 +183,7 @@ export default class AbstractPage {
     }
 
     for await (const detail of cardData.details || []) {
-      const value = detail.value.text || detail.value.html?.replace(/<[^>]*>/g, '')
+      const value = detail.value.text || (detail.value.html && (await this.htmlToText(detail.value.html)))
       await this.shouldShowSummaryItem(detail.key.text, value, card)
     }
 
@@ -225,7 +225,7 @@ export default class AbstractPage {
   }
 
   async shouldShowDetails(detail: HtmlContent, summaryText: string, container?: Locator) {
-    const text = detail.html.replace(/<[^>]*>/g, '')
+    const text = await this.htmlToText(detail.html)
 
     await (container || this.page).getByText(summaryText).click()
     await expect((container || this.page).locator('details', { hasText: text })).toBeVisible()
@@ -320,5 +320,12 @@ export default class AbstractPage {
   async shouldShowPanel(titleText: string, bodyText: string, container?: Locator) {
     await expect((container || this.page).locator('.govuk-panel__title', { hasText: titleText })).toBeVisible()
     await expect((container || this.page).locator('.govuk-panel__body', { hasText: bodyText })).toBeVisible()
+  }
+
+  private async htmlToText(html: string): Promise<string> {
+    return this.page.evaluate(h => {
+      const doc = new DOMParser().parseFromString(h, 'text/html')
+      return doc.body.textContent
+    }, html)
   }
 }

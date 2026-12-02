@@ -249,7 +249,14 @@ export const validatePhoneNumber = (value: string): string | undefined => {
 }
 
 export const validateUrl = (value: string): string | undefined => {
-  return !value?.length || /^(https?:\/\/)?[-A-Za-z0-9+&@#/%=~_|!:,.;]+[.][-A-Za-z0-9+&@#/%=~_.|?]+$/.test(value)
-    ? undefined
-    : 'Enter a valid website address'
+  if (!value?.length) return undefined
+
+  const error = 'Enter a valid website address'
+  if (/\s/.test(value)) return error
+
+  const url = URL.parse(value.includes('://') ? value : `https://${value}`)
+  if (!url || !['http:', 'https:'].includes(url.protocol)) return error
+
+  const hasValidHostname = /^[a-z0-9-]+(?:\.[a-z0-9-]+)+\.?$/i.test(url.hostname)
+  return hasValidHostname ? undefined : error
 }

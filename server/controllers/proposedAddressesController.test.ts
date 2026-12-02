@@ -42,7 +42,7 @@ import breadcrumbs from '../utils/breadcrumbs'
 describe('proposedAddressesController', () => {
   let request: Request
   const response = mock<Response>({ locals: { user: { userId: 'user-id', username: 'user1', token: 'token-1' } } })
-  const next = mock<NextFunction>()
+  const next: jest.MockedFunction<NextFunction> = jest.fn()
 
   const auditService = mock<AuditService>()
   const proposedAddressesService = mock<ProposedAddressesService>()
@@ -942,6 +942,22 @@ describe('proposedAddressesController', () => {
       )
       expect(response.redirect).toHaveBeenCalledWith(redirect({ crn: 'CRN123' }))
     })
+
+    it.each(['unknown', '', 'constructor', '__proto__', 'toString', 'hasOwnProperty', '__defineSetter__'])(
+      'passes a 404 to the error handler when the page is "%s"',
+      async page => {
+        request.params.page = page
+        setSessionData(fullSessionData)
+
+        await controller.edit()(request, response, next)
+
+        expect(next).toHaveBeenCalledWith(expect.objectContaining({ status: 404, message: 'Not found' }))
+        expect(controller.formData.remove).not.toHaveBeenCalled()
+        expect(controller.formData.update).not.toHaveBeenCalled()
+        expect(proposedAddressesService.getProposedAddress).not.toHaveBeenCalled()
+        expect(response.redirect).not.toHaveBeenCalled()
+      },
+    )
   })
 
   describe('cancel', () => {

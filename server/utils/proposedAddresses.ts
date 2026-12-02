@@ -81,13 +81,13 @@ const linksForStatus = (status: ProposedAddressDisplayStatus, crn: string, id: s
   }
 }
 
-export const flowRedirects: Record<ProposedAddressFormPage, (params: { crn: string }) => string> = {
-  lookup: uiPaths.proposedAddresses.lookup,
-  status: uiPaths.proposedAddresses.status,
-  nextAccommodation: uiPaths.proposedAddresses.nextAccommodation,
-  type: uiPaths.proposedAddresses.type,
-  details: uiPaths.proposedAddresses.details,
-}
+export const flowRedirects = new Map<ProposedAddressFormPage, (params: { crn: string }) => string>([
+  ['lookup', uiPaths.proposedAddresses.lookup],
+  ['status', uiPaths.proposedAddresses.status],
+  ['nextAccommodation', uiPaths.proposedAddresses.nextAccommodation],
+  ['type', uiPaths.proposedAddresses.type],
+  ['details', uiPaths.proposedAddresses.details],
+])
 
 export const displayStatus = (proposedAddress: ProposedAccommodationDto): ProposedAddressDisplayStatus =>
   proposedAddress.nextAccommodationStatus === 'YES' ? 'CONFIRMED' : proposedAddress.verificationStatus

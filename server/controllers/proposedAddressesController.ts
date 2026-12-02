@@ -1,7 +1,8 @@
-import { Request, RequestHandler, Response } from 'express'
+import { NextFunction, Request, RequestHandler, Response } from 'express'
 import { SanitisedError } from '@ministryofjustice/hmpps-rest-client'
 import { ProposedAddressFormPage } from '@sas/ui'
 import { ProposedAccommodationArrivalCommand } from '@sas/api'
+import createError from 'http-errors'
 import AuditService, { Page } from '../services/auditService'
 import uiPaths from '../paths/ui'
 import MultiPageFormManager from '../utils/multiPageFormManager'
@@ -138,10 +139,15 @@ export default class ProposedAddressesController {
   }
 
   edit(): RequestHandler {
-    return async (req: EditRequest, res: Response) => {
+    return async (req: EditRequest, res: Response, next: NextFunction) => {
       const redirect = req.headers.referer
       const { crn, id, page } = req.params
       const { token } = res.locals.user
+
+      const redirectToPage = flowRedirects.get(page)
+      if (!redirectToPage) {
+        return next(createError(404, 'Not found'))
+      }
 
       await this.formData.remove(crn, req.session)
 
@@ -154,7 +160,7 @@ export default class ProposedAddressesController {
         redirect,
       })
 
-      return res.redirect(flowRedirects[page]({ crn }))
+      return res.redirect(redirectToPage({ crn }))
     }
   }
 

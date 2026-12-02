@@ -396,6 +396,31 @@ line 2</div>",
 }
 `;
 
+exports[`Proposed addresses utilities addressTimelineEntry returns a timeline entry for a status reason changed record 1`] = `
+{
+  "byline": {
+    "text": "Florence Collins",
+  },
+  "datetime": {
+    "timestamp": "2025-06-15T07:15:13.764Z",
+    "type": "datetime",
+  },
+  "html": "
+  
+
+  
+
+  <ul class="govuk-list govuk-!-margin-bottom-0">
+      
+        <li>Changed to: <div class="sas-text-block">Suitable</div></li>
+      
+    </ul>",
+  "label": {
+    "text": "Status reason changed",
+  },
+}
+`;
+
 exports[`Proposed addresses utilities addressTimelineEntry returns a timeline entry for an address changed record 1`] = `
 {
   "byline": {
@@ -419,6 +444,33 @@ P0 5TC</div></li>
     </ul>",
   "label": {
     "text": "Address changed",
+  },
+}
+`;
+
+exports[`Proposed addresses utilities addressTimelineEntry returns a timeline entry for an address checks and status reason changed record 1`] = `
+{
+  "byline": {
+    "text": "Florence Collins",
+  },
+  "datetime": {
+    "timestamp": "2025-06-15T07:15:13.764Z",
+    "type": "datetime",
+  },
+  "html": "
+  
+
+  
+    <p><strong class="govuk-tag govuk-tag--grey">Checks failed</strong></p>
+  
+
+  <ul class="govuk-list govuk-!-margin-bottom-0">
+      
+        <li>Changed to: <div class="sas-text-block">Not suitable</div></li>
+      
+    </ul>",
+  "label": {
+    "text": "Status reason changed",
   },
 }
 `;

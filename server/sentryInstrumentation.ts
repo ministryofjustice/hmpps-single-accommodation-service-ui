@@ -1,6 +1,7 @@
 /* istanbul ignore file */
 
 import * as Sentry from '@sentry/node'
+import { randomUUID } from 'node:crypto'
 import config from './config'
 import applicationInfoSupplier from './applicationInfo'
 
@@ -8,7 +9,7 @@ if (config.sentry.dsn) {
   const applicationInfo = applicationInfoSupplier()
   // Prevent usernames which are PII from being sent to Sentry
   // https://docs.sentry.io/platforms/javascript/guides/express/data-management/sensitive-data/#examples
-  const anonymousId = Math.random().toString()
+  const anonymousId = randomUUID()
   Sentry.setUser({ id: anonymousId, username: anonymousId })
 
   Sentry.init({

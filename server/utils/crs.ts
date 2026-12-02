@@ -6,8 +6,12 @@ import { formatDate, formatDateAndDaysAgo } from './dates'
 import { summaryListRow } from './summaryListRow'
 
 const crsStatusCardHint = (result?: ServiceResultV2): string => {
-  const { serviceStatus, actionStartDate } = result ?? {}
+  const { serviceStatus, actionStartDate, failureReasons } = result ?? {}
   switch (serviceStatus) {
+    case 'CRS_NOT_REQUIRED':
+      return failureReasons?.includes('HAS_NEXT_ACCOMMODATION')
+        ? 'No referral needed for accommodation.\nYou can still complete a CRS for other requirements.'
+        : undefined
     case 'CRS_NOT_STARTED_REFERRAL':
     case 'CRS_NOT_STARTED_ACCOMMODATION_REFERRAL':
       return 'No open CRS accommodation referral.'

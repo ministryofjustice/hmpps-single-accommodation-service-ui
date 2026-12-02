@@ -568,6 +568,8 @@ describe('validation', () => {
 
     describe('validateUrl', () => {
       it.each([
+        [undefined, undefined],
+        ['', undefined],
         ['http://website.co.uk', undefined],
         ['website.co.uk', undefined],
         ['https://website.com', undefined],
@@ -576,9 +578,18 @@ describe('validation', () => {
         ['http://website.com?', undefined],
         ['http://website', 'Enter a valid website address'],
         ['notawebsite', 'Enter a valid website address'],
-        ['http://website.com:', 'Enter a valid website address'],
+        ['http://website.com:', undefined],
+        ['ftp://website.com', 'Enter a valid website address'],
+        ['website.com:8080', undefined],
+        ['website.com:65536', 'Enter a valid website address'],
+        ['https://web site.com', 'Enter a valid website address'],
+        ['https://', 'Enter a valid website address'],
       ])('returns the expected error for value %s', (value, expected) => {
         expect(validateUrl(value)).toBe(expected)
+      })
+
+      it('rejects a long input that caused excessive regex backtracking', () => {
+        expect(validateUrl(`!.${'#.'.repeat(100000)}!`)).toBe('Enter a valid website address')
       })
     })
   })

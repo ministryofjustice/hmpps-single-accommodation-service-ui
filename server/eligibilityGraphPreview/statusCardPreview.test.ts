@@ -121,7 +121,8 @@ describe('generated status card preview', () => {
     jest.useFakeTimers().setSystemTime(new Date('2026-11-10T12:00:00Z'))
     context = vm.createContext({ console, Date }, { codeGeneration: { strings: false, wasm: false } })
     context.window = context
-    const script = fragment.match(/<script>([\s\S]*)<\/script>/)[1]
+    const script = fragment.match(/<script>([\s\S]*?)<\/script>/i)?.[1]
+    if (!script) throw new Error('Generated preview is missing its script')
     vm.runInContext(script, context)
     // Match Kotlin's insertion order: the fragment loads before the graph's const data.
     vm.runInContext(`const data = ${JSON.stringify({ statuses })}`, context)

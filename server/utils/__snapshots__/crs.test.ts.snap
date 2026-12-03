@@ -14,6 +14,35 @@ exports[`CRS utilities crsStatusCard returns a status card for a NOT_REQUIRED CR
 }
 `;
 
+exports[`CRS utilities crsStatusCard returns a status card for a NOT_REQUIRED when settled CRS service result 1`] = `
+{
+  "details": undefined,
+  "heading": "Commissioned Rehabilitative Services (CRS)",
+  "hint": undefined,
+  "inactive": true,
+  "links": undefined,
+  "status": {
+    "colour": "grey",
+    "text": "Not required",
+  },
+}
+`;
+
+exports[`CRS utilities crsStatusCard returns a status card for a NOT_REQUIRED with next accommodation CRS service result 1`] = `
+{
+  "details": undefined,
+  "heading": "Commissioned Rehabilitative Services (CRS)",
+  "hint": "No referral needed for accommodation.
+You can still complete a CRS for other requirements.",
+  "inactive": false,
+  "links": undefined,
+  "status": {
+    "colour": "grey",
+    "text": "Not required",
+  },
+}
+`;
+
 exports[`CRS utilities crsStatusCard returns a status card for a NOT_STARTED_ACCOMMODATION_REFERRAL CRS service result 1`] = `
 {
   "details": undefined,

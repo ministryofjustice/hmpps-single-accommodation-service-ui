@@ -19,6 +19,14 @@ describe('CRS utilities', () => {
       submission?: CommissionedRehabilitativeServicesDto
     }[] = [
       { title: 'NOT_REQUIRED', result: { serviceStatus: 'CRS_NOT_REQUIRED' } },
+      {
+        title: 'NOT_REQUIRED with next accommodation',
+        result: { serviceStatus: 'CRS_NOT_REQUIRED', failureReasons: ['HAS_NEXT_ACCOMMODATION'] },
+      },
+      {
+        title: 'NOT_REQUIRED when settled',
+        result: { serviceStatus: 'CRS_NOT_REQUIRED', failureReasons: ['IS_SETTLED'] },
+      },
       { title: 'UPSTREAM_ERROR', result: { serviceStatus: 'CRS_UPSTREAM_ERROR' } },
       {
         title: 'UPCOMING_REFERRAL',

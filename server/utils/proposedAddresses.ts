@@ -478,13 +478,10 @@ export const addressTimelineEntry = (
     label = 'Address created'
     values = [{ label: 'Address', value: htmlContent(textBlock(address)) }]
     status = proposedAddressStatusTag(displayStatus(proposedAddress))
-  } else if (statusChanged) {
+  } else if (statusChanged || reasonValues.length) {
     label = reasonValues.length ? 'Status reason changed' : 'Status changed'
     values = reasonValues
-    status = proposedAddressStatusTag(displayStatus(proposedAddress))
-  } else if (reasonValues.length) {
-    label = 'Status reason changed'
-    values = reasonValues
+    status = statusChanged ? proposedAddressStatusTag(displayStatus(proposedAddress)) : status
   } else if (housingArrangementChanged) {
     label = 'Living arrangement changed'
     values = [{ label: 'Housing arrangement', value: textContent(proposedAddress.accommodationType?.description) }]

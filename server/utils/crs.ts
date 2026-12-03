@@ -50,13 +50,13 @@ const crsStatusCardLinks = (crs?: CrsServiceResultWrapper): Link[] => {
 // eslint-disable-next-line import/prefer-default-export
 export const crsStatusCard = (crs?: CrsServiceResultWrapper): StatusCard => {
   const { serviceResult } = crs || {}
-  const { serviceStatus } = serviceResult || {}
+  const { serviceStatus, failureReasons } = serviceResult || {}
 
   return {
     heading: 'Commissioned Rehabilitative Services (CRS)',
     details: crsStatusCardDetails(crs),
     hint: crsStatusCardHint(serviceResult),
-    inactive: serviceStatus === 'CRS_NOT_REQUIRED',
+    inactive: serviceStatus === 'CRS_NOT_REQUIRED' && !failureReasons?.includes('HAS_NEXT_ACCOMMODATION'),
     links: crsStatusCardLinks(crs),
     status: serviceStatusTag(serviceStatus),
   }

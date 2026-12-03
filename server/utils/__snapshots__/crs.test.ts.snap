@@ -18,13 +18,17 @@ exports[`CRS utilities crsStatusCard returns a status card for a NOT_REQUIRED wh
 {
   "details": undefined,
   "heading": "Commissioned Rehabilitative Services (CRS)",
-  "hint": undefined,
+  "hint": "No referral needed for accommodation.
+You can still complete a CRS for other requirements.",
   "inactive": true,
-  "links": undefined,
-  "status": {
-    "colour": "grey",
-    "text": "Not required",
-  },
+  "links": [
+    {
+      "external": true,
+      "href": "https://example.com/crs",
+      "text": "Start referral",
+    },
+  ],
+  "status": undefined,
 }
 `;
 

@@ -25,7 +25,7 @@ describe('CRS utilities', () => {
       },
       {
         title: 'NOT_REQUIRED when settled',
-        result: { serviceStatus: 'CRS_NOT_REQUIRED', failureReasons: ['IS_SETTLED'] },
+        result: { serviceStatus: 'CRS_NOT_REQUIRED', failureReasons: ['IS_SETTLED'], url: 'https://example.com/crs' },
       },
       { title: 'UPSTREAM_ERROR', result: { serviceStatus: 'CRS_UPSTREAM_ERROR' } },
       {

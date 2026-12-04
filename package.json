@@ -189,6 +189,10 @@
     "@opentelemetry/core@^2": "2.12.1",
     "glob@^13": "14.0.6",
     "moment": "^2.31.0",
-    "tar": "^8.0.5"
+    "tar": "^8.0.5",
+    "test-exclude": {
+      "glob": "14.0.6",
+      "minimatch": "11.0.9"
+    }
   }
 }

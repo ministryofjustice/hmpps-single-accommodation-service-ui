@@ -846,6 +846,42 @@ describe('Proposed addresses utilities', () => {
       expect(addressTimelineEntry(auditRecord)).toMatchSnapshot()
     })
 
+    it('returns a timeline entry for a status reason changed record', () => {
+      const auditRecord = auditRecordFactory
+        .proposedAddressUpdated([
+          {
+            field: 'verificationReason',
+            value: 'Suitable',
+          },
+        ])
+        .build({
+          authorDetails,
+          commitDate: '2025-06-15T07:15:13.764Z',
+        })
+
+      expect(addressTimelineEntry(auditRecord)).toMatchSnapshot()
+    })
+
+    it('returns a timeline entry for an address checks and status reason changed record', () => {
+      const auditRecord = auditRecordFactory
+        .proposedAddressUpdated([
+          {
+            field: 'verificationStatus',
+            value: 'FAILED',
+          },
+          {
+            field: 'verificationReason',
+            value: 'Not suitable',
+          },
+        ])
+        .build({
+          authorDetails,
+          commitDate: '2025-06-15T07:15:13.764Z',
+        })
+
+      expect(addressTimelineEntry(auditRecord)).toMatchSnapshot()
+    })
+
     it('returns a timeline entry for a confirmed next address record', () => {
       const auditRecord = auditRecordFactory
         .proposedAddressUpdated([
@@ -952,13 +988,22 @@ describe('Proposed addresses utilities', () => {
       expect(addressTimeline([postcodeChangedRecord, createdRecord])).toMatchSnapshot()
     })
 
-    it('does not add an entry for an update that only changes the reason', () => {
+    it('adds an entry for an update that only changes the reason', () => {
       const createdRecord = auditRecordFactory.proposedAddressCreated().build()
       const reasonChangedRecord = auditRecordFactory
         .proposedAddressUpdated([{ field: 'verificationReason', value: 'Suitable' }])
         .build()
 
-      expect(addressTimeline([reasonChangedRecord, createdRecord])).toHaveLength(1)
+      expect(addressTimeline([reasonChangedRecord, createdRecord])).toHaveLength(2)
+    })
+
+    it('does not add an entry for an update that only clears the reason', () => {
+      const createdRecord = auditRecordFactory.proposedAddressCreated().build()
+      const reasonClearedRecord = auditRecordFactory
+        .proposedAddressUpdated([{ field: 'verificationReason', value: null }])
+        .build()
+
+      expect(addressTimeline([reasonClearedRecord, createdRecord])).toHaveLength(1)
     })
   })
 })

@@ -87,12 +87,12 @@ test.describe('Find a person', () => {
     await searchPage.shouldShowResultsSummary(`0 results for ‘${searchTerm}’`)
   })
 
-  test('should show recent searches and navigate to profile', async ({ page }) => {
+  test('should show recent searches and search for a case', async ({ page }) => {
     await stubCaseListPage()
     const recentSearches = caseFactory.buildList(10)
     const recentCase = recentSearches[0]
     await casesApi.stubGetRecentSearches(recentSearches)
-    await stubProfilePage({ crn: recentCase.crn, caseData: recentCase })
+    await casesApi.stubSearchByCrn(recentCase.crn, recentCase)
 
     // WHEN I sign in
     await login(page)
@@ -108,7 +108,11 @@ test.describe('Find a person', () => {
     // WHEN I click on a recent search
     await searchPage.clickRecentSearch(recentCase)
 
-    // THEN I should see the profile tracker page
-    await ProfileTrackerPage.verifyOnPage(page, recentCase)
+    // THEN I should see the relevant case shown
+    await searchPage.shouldShowResultsSummary(`Result for ‘${recentCase.crn}’`)
+    await searchPage.shouldShowSearchResults(recentCase, [])
+
+    // AND I should see my recent searches
+    await searchPage.shouldShowRecentSearches(recentSearches)
   })
 })

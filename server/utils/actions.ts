@@ -1,8 +1,9 @@
-import { CaseAction, EligibilityV2Dto, ServiceResultV2 } from '@sas/api'
+import { EligibilityV2Dto, ServiceResultV2 } from '@sas/api'
+import { EligibilityService } from '@sas/ui'
 import { formatDate } from './dates'
 import config from '../config'
 
-export const actionsMap: Record<CaseAction['type'], string> = {
+export const actionsMap = {
   START_PPC: 'Start PPC',
   ADD_AND_CONFIRM_PROPOSED_ADDRESS: 'Add and confirm proposed address',
   ADD_DTR_OUTCOME: 'Add DTR referral outcome',
@@ -23,7 +24,9 @@ export const actionsMap: Record<CaseAction['type'], string> = {
   SUBMIT_DTR_REFERRAL: 'Submit a DTR referral',
 }
 
-const statusActions: Partial<Record<ServiceResultV2['serviceStatus'], CaseAction['type']>> = {
+export type ActionType = keyof typeof actionsMap
+
+const statusActions: Partial<Record<ServiceResultV2['serviceStatus'], ActionType>> = {
   PPC_NOT_STARTED: 'START_PPC',
   CAS1_UPCOMING: 'START_APPROVED_PREMISE_APPLICATION',
   CAS1_NOT_STARTED: 'START_APPROVED_PREMISE_APPLICATION',
@@ -57,7 +60,7 @@ const statusActions: Partial<Record<ServiceResultV2['serviceStatus'], CaseAction
   PA_NOT_STARTED: 'ADD_AND_CONFIRM_PROPOSED_ADDRESS',
 }
 
-export const formatAction = (type: CaseAction['type'], startDate?: string | null): string =>
+export const formatAction = (type: ActionType, startDate?: string | null): string =>
   `${actionsMap[type]}${startDate ? ` <time datetime="${startDate}" title="${formatDate(startDate)}">${formatDate(startDate, 'days ago/in')}</time>` : ''}`
 
 export const renderActions = (eligibility?: EligibilityV2Dto): string[] => {
@@ -71,7 +74,7 @@ export const renderActions = (eligibility?: EligibilityV2Dto): string[] => {
     { service: 'CAS2', ...eligibility.cas2 },
     { service: 'CAS3', ...eligibility.cas3 },
     { service: 'PA', ...eligibility.pa },
-  ] satisfies Array<{ service: CaseAction['service']; serviceResult: ServiceResultV2; actionPosition: number }>
+  ] satisfies Array<{ service: EligibilityService; serviceResult: ServiceResultV2; actionPosition: number }>
 
   return services
     .filter(({ actionPosition, service }) => actionPosition !== -1 && (config.flags.cas2Enabled || service !== 'CAS2'))

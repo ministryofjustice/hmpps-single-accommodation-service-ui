@@ -5,14 +5,13 @@ import { dutyToReferStatusCard } from '../utils/dutyToRefer'
 import { crsStatusCard } from '../utils/crs'
 import { statusCard, statusTag } from '../utils/macros'
 import { serviceStatusTag } from '../utils/statusTag'
-import { ActionType, actionsMap, formatAction } from '../utils/actions'
+import { actionsMap, formatAction, statusActions } from '../utils/actions'
 import { exampleApplications, exampleDate } from './fixtures'
 
 export type GraphStatus = {
   service: EligibilityService
   text: string
   upcoming?: boolean
-  actionType?: ActionType | null
 }
 
 export type GraphOutcome = {
@@ -123,9 +122,10 @@ export const statusCardTag = (outcome: GraphOutcome, statuses: GraphStatuses): s
 }
 
 export const statusActionPreview = (outcome: GraphOutcome, statuses: GraphStatuses): string => {
-  const meta = metadata(outcome, statuses)
-  if (!meta.actionType) return '<p class="card-action"><b>Action:</b> None</p>'
-  if (!Object.hasOwn(actionsMap, meta.actionType)) throw new Error(`Missing UI action label: ${meta.actionType}`)
-  const action = formatAction(meta.actionType, meta.upcoming ? exampleDate(14) : undefined)
+  const { serviceStatus, actionStartDate } = graphServiceResult(outcome, [], statuses)
+  const type = statusActions[serviceStatus]
+  if (!type) return '<p class="card-action"><b>Action:</b> None</p>'
+  if (!Object.hasOwn(actionsMap, type)) throw new Error(`Missing UI action label: ${type}`)
+  const action = formatAction(type, actionStartDate)
   return `<p class="card-action"><b>Action:</b> ${action}</p>`
 }

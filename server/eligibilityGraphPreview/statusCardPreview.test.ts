@@ -3,6 +3,7 @@ import path from 'node:path'
 import vm from 'node:vm'
 import { execFileSync } from 'node:child_process'
 import { statusCard } from '../utils/macros'
+import { formatAction, statusActions } from '../utils/actions'
 import { exampleApplications, exampleDate } from './fixtures'
 import { graphServiceResult, GraphStatuses, previewCard } from './statusCardPreview'
 
@@ -93,7 +94,8 @@ describe('generated status card preview', () => {
     })
   })
   statuses.PA_UNKNOWN = { service: 'PA', text: '<Example address>' }
-  statuses.CAS3_UPCOMING = { service: 'CAS3', text: 'Upcoming', upcoming: true, actionType: 'START_CAS3_REFERRAL' }
+  statuses.CAS3_UPCOMING = { service: 'CAS3', text: 'Upcoming', upcoming: true }
+  statuses.PA_NOT_STARTED = { service: 'PA', text: 'Not started' }
 
   const call = (expression: string): string => vm.runInContext(expression, context)
   const disableLinks = (html: string): string =>
@@ -168,7 +170,7 @@ describe('generated status card preview', () => {
   it('keeps unused CSS and the template compiler out of the readable fragment', () => {
     const styles = fragment.match(/<style>([\s\S]*?)<\/style>/)[1]
     expect(Buffer.byteLength(styles)).toBeLessThan(55000)
-    expect(Buffer.byteLength(fragment)).toBeLessThan(210000)
+    expect(Buffer.byteLength(fragment)).toBeLessThan(215000)
     expect(fragment.split('\n').length).toBeLessThan(3500)
     expect(styles).not.toContain('govuk-\\!-padding-top-9')
     expect(styles).toContain('govuk-\\!-margin-bottom-0')
@@ -254,6 +256,15 @@ describe('generated status card preview', () => {
     expect(call(`statusActionPreview({status: 'CRS_NOT_REQUIRED'})`)).toContain('None')
   })
 
+  it.each(Object.keys(statusActions))('uses the UI action mapping for %s without backend action metadata', status => {
+    const result = graphServiceResult({ status }, [], statuses)
+    const expected = formatAction(statusActions[result.serviceStatus], result.actionStartDate)
+
+    expect(call(`statusActionPreview({status: ${JSON.stringify(status)}})`)).toBe(
+      `<p class="card-action"><b>Action:</b> ${expected}</p>`,
+    )
+  })
+
   it('disables navigation while retaining example details', () => {
     const html = call(`statusCardPreview({status: 'CAS2_AWAITING_ARRIVAL'}, [])`)
     expect(html).toContain('aria-disabled="true"')
@@ -266,15 +277,15 @@ describe('generated status card preview', () => {
     expect(call(`statusCardPreview({status: 'PA_UNKNOWN'}, [])`)).toContain('&lt;Example address&gt;')
   })
 
-  it('fails explicitly for unknown statuses, services and action labels', () => {
+  it('fails explicitly for unknown statuses and services', () => {
     expect(() => call(`statusCardPreview({status: 'CAS1_NEW_STATUS'}, [])`)).toThrow('Unknown graph status')
     call(`data.statuses.CAS1_NEW_STATUS = {service: 'CAS1', text: 'New'}`)
     expect(() => call(`statusCardPreview({status: 'CAS1_NEW_STATUS'}, [])`)).toThrow('Unsupported UI status')
-    call(`data.statuses.CAS1_NOT_STARTED.actionType = 'UNKNOWN_ACTION'`)
-    expect(() => call(`statusActionPreview({status: 'CAS1_NOT_STARTED'})`)).toThrow('Missing UI action label')
+    expect(() => call(`statusActionPreview({status: 'CAS1_NEW_STATUS'})`)).toThrow('Unsupported UI status')
     call(`data.statuses.CAS1_constructor = {service: 'CAS1', text: 'Invalid'}`)
     expect(() => call(`statusCardPreview({status: 'CAS1_constructor'}, [])`)).toThrow('Unsupported UI status')
     expect(() => call(`statusCardPreview({status: 'constructor'}, [])`)).toThrow('Unknown graph status')
+    expect(() => call(`statusActionPreview({status: 'constructor'})`)).toThrow('Unknown graph status')
   })
 
   it('supplies stage-consistent example data without presentation rules', () => {

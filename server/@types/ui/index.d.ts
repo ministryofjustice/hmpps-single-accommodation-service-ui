@@ -1,5 +1,6 @@
 import {
   AccommodationAddressDetails,
+  EligibilityV2Dto,
   ProposedAccommodationDetailCommand,
   ProposedAccommodationDto,
   UpstreamFailureDto,
@@ -32,6 +33,8 @@ export type ProposedAddressFormData = Partial<ProposedAccommodationDetailCommand
 }
 
 export type ProposedAddressDisplayStatus = 'CONFIRMED' | ProposedAccommodationDto['verificationStatus']
+
+export type EligibilityService = Uppercase<Exclude<keyof EligibilityV2Dto, 'crn'>>
 
 export interface StatusTag {
   text: string

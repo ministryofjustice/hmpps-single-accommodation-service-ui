@@ -1,20 +1,18 @@
-import { CaseAction, ServiceResultV2 } from '@sas/api'
-import { StatusCard } from '@sas/ui'
+import { ServiceResultV2 } from '@sas/api'
+import { EligibilityService, StatusCard } from '@sas/ui'
 import { cas1StatusCard, cas2StatusCard, cas3StatusCard } from '../utils/eligibility'
 import { dutyToReferStatusCard } from '../utils/dutyToRefer'
 import { crsStatusCard } from '../utils/crs'
 import { statusCard, statusTag } from '../utils/macros'
 import { serviceStatusTag } from '../utils/statusTag'
-import { actionsMap, formatAction } from '../utils/actions'
+import { ActionType, actionsMap, formatAction } from '../utils/actions'
 import { exampleApplications, exampleDate } from './fixtures'
 
-type Service = CaseAction['service']
-
 export type GraphStatus = {
-  service: Service
+  service: EligibilityService
   text: string
   upcoming?: boolean
-  actionType?: CaseAction['type'] | null
+  actionType?: ActionType | null
 }
 
 export type GraphOutcome = {

@@ -26,7 +26,7 @@ export const actionsMap = {
 
 export type ActionType = keyof typeof actionsMap
 
-const statusActions: Partial<Record<ServiceResultV2['serviceStatus'], ActionType>> = {
+export const statusActions: Partial<Record<ServiceResultV2['serviceStatus'], ActionType>> = {
   PPC_NOT_STARTED: 'START_PPC',
   CAS1_UPCOMING: 'START_APPROVED_PREMISE_APPLICATION',
   CAS1_NOT_STARTED: 'START_APPROVED_PREMISE_APPLICATION',

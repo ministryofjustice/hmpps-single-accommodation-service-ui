@@ -9,7 +9,7 @@ const crsStatusCardHint = (result?: ServiceResultV2): string => {
   const { serviceStatus, actionStartDate, failureReasons } = result ?? {}
   switch (serviceStatus) {
     case 'CRS_NOT_REQUIRED':
-      return failureReasons?.includes('HAS_NEXT_ACCOMMODATION')
+      return failureReasons?.includes('HAS_NEXT_ACCOMMODATION') || failureReasons?.includes('IS_SETTLED')
         ? 'No referral needed for accommodation.\nYou can still complete a CRS for other requirements.'
         : undefined
     case 'CRS_NOT_STARTED_REFERRAL':
@@ -32,11 +32,13 @@ const crsStatusCardDetails = (crs?: CrsServiceResultWrapper): SummaryListRow[] =
 }
 
 const crsStatusCardLinks = (crs?: CrsServiceResultWrapper): Link[] => {
-  const { serviceStatus, url } = crs?.serviceResult || {}
+  const { serviceStatus, url, failureReasons } = crs?.serviceResult || {}
 
   const link: Omit<Link, 'text'> = { href: url, external: true }
 
   switch (serviceStatus) {
+    case 'CRS_NOT_REQUIRED':
+      return failureReasons?.includes('IS_SETTLED') ? [{ text: 'Start referral', ...link }] : undefined
     case 'CRS_NOT_STARTED_REFERRAL':
     case 'CRS_NOT_STARTED_ACCOMMODATION_REFERRAL':
       return [{ text: 'Start referral', ...link }]
@@ -56,8 +58,13 @@ export const crsStatusCard = (crs?: CrsServiceResultWrapper): StatusCard => {
     heading: 'Commissioned Rehabilitative Services (CRS)',
     details: crsStatusCardDetails(crs),
     hint: crsStatusCardHint(serviceResult),
-    inactive: serviceStatus === 'CRS_NOT_REQUIRED' && !failureReasons?.includes('HAS_NEXT_ACCOMMODATION'),
+    inactive:
+      serviceStatus === 'CRS_NOT_REQUIRED' &&
+      (failureReasons?.includes('IS_SETTLED') || !failureReasons?.includes('HAS_NEXT_ACCOMMODATION')),
     links: crsStatusCardLinks(crs),
-    status: serviceStatusTag(serviceStatus),
+    status:
+      serviceStatus === 'CRS_NOT_REQUIRED' && failureReasons?.includes('IS_SETTLED')
+        ? undefined
+        : serviceStatusTag(serviceStatus),
   }
 }

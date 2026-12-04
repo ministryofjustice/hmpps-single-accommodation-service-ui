@@ -278,12 +278,11 @@
     },
     "crs": {
       "serviceResult": {
-        "serviceStatus": "CRS_NOT_STARTED_ACCOMMODATION_REFERRAL",
-        "failureReasons": [],
-        "url": "https://crs/start"
+        "serviceStatus": "CRS_NOT_REQUIRED",
+        "failureReasons": ["HAS_NEXT_ACCOMMODATION"]
       },
       "commissionedRehabilitativeServices": null,
-      "actionPosition": 2
+      "actionPosition": -1
     },
     "dtr": {
       "serviceResult": {

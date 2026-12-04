@@ -6,8 +6,12 @@ import { formatDate, formatDateAndDaysAgo } from './dates'
 import { summaryListRow } from './summaryListRow'
 
 const crsStatusCardHint = (result?: ServiceResultV2): string => {
-  const { serviceStatus, actionStartDate } = result ?? {}
+  const { serviceStatus, actionStartDate, failureReasons } = result ?? {}
   switch (serviceStatus) {
+    case 'CRS_NOT_REQUIRED':
+      return failureReasons?.includes('HAS_NEXT_ACCOMMODATION')
+        ? 'No referral needed for accommodation.\nYou can still complete a CRS for other requirements.'
+        : undefined
     case 'CRS_NOT_STARTED_REFERRAL':
     case 'CRS_NOT_STARTED_ACCOMMODATION_REFERRAL':
       return 'No open CRS accommodation referral.'
@@ -46,13 +50,13 @@ const crsStatusCardLinks = (crs?: CrsServiceResultWrapper): Link[] => {
 // eslint-disable-next-line import/prefer-default-export
 export const crsStatusCard = (crs?: CrsServiceResultWrapper): StatusCard => {
   const { serviceResult } = crs || {}
-  const { serviceStatus } = serviceResult || {}
+  const { serviceStatus, failureReasons } = serviceResult || {}
 
   return {
     heading: 'Commissioned Rehabilitative Services (CRS)',
     details: crsStatusCardDetails(crs),
     hint: crsStatusCardHint(serviceResult),
-    inactive: serviceStatus === 'CRS_NOT_REQUIRED',
+    inactive: serviceStatus === 'CRS_NOT_REQUIRED' && !failureReasons?.includes('HAS_NEXT_ACCOMMODATION'),
     links: crsStatusCardLinks(crs),
     status: serviceStatusTag(serviceStatus),
   }

@@ -9,10 +9,11 @@ import { serviceStatusTag } from './statusTag'
 type PpcStatus = ServiceResultV2['serviceStatus']
 
 export const ppcLinksForStatus = (crn: string, status: PpcStatus): Link[] => {
+  // TODO: only show start link if the status is not started
   return [
     'PPC_NOT_STARTED',
-    'PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED',
-    'PPC_COMPLETED_PUBLIC_PROTECTION_NOT_REQUIRED',
+    // 'PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED',
+    // 'PPC_COMPLETED_PUBLIC_PROTECTION_NOT_REQUIRED',
   ].includes(status)
     ? [{ text: 'Start checks', href: uiPaths.publicProtectionCheck.start({ crn }) }]
     : []

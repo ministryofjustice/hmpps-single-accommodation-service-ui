@@ -4,7 +4,7 @@ import { PublicProtectionFormData } from '@sas/ui'
 import MultiPageFormManager from '../utils/multiPageFormManager'
 import uiPaths from '../paths/ui'
 import AuditService, { Page } from '../services/auditService'
-import { fetchErrorsAndUserInput, validateAndFlashErrors } from '../utils/validation'
+import { addGenericErrorToFlash, fetchErrorsAndUserInput, validateAndFlashErrors } from '../utils/validation'
 import CasesService from '../services/casesService'
 import PublicProtectionCheckService from '../services/publicProtectionCheckService'
 import EligibilityService from '../services/eligibilityService'
@@ -15,8 +15,6 @@ import {
   validateBody,
   PublicProtectionCheckPageName as PageName,
   publicProtectionCheckPageNames as pageNames,
-  QuestionPage,
-  PublicProtectionCheckPageName,
   isExitAnswer,
   filterToPageQuestions,
 } from '../utils/publicProtectionCheck'
@@ -59,7 +57,10 @@ export default class PublicProtectionCheckController {
       const casePageHref = uiPaths.cases.show({ crn })
 
       const data = this.formData.get(crn, req.session)
-      if (!data) return res.redirect(casePageHref)
+      if (!data) {
+        addGenericErrorToFlash(req, 'Session expired')
+        return res.redirect(uiPaths.publicProtectionCheck.start({ crn }))
+      }
 
       const { errors, errorSummary, userInput } = fetchErrorsAndUserInput(req)
 
@@ -85,7 +86,10 @@ export default class PublicProtectionCheckController {
 
       const thisPath = uiPaths.publicProtectionCheck.questions({ crn, page: pageName })
       let data = this.formData.get(crn, req.session)
-      if (!data) return res.redirect(uiPaths.cases.show({ crn }))
+      if (!data) {
+        addGenericErrorToFlash(req, 'Session expired')
+        return res.redirect(uiPaths.publicProtectionCheck.start({ crn }))
+      }
 
       const pages = publicProtectionQuestionPages('', req.body)
       const page = pages[pageName]
@@ -121,7 +125,10 @@ export default class PublicProtectionCheckController {
       })
 
       const data = this.formData.get(crn, req.session)
-      if (!data) return res.redirect(uiPaths.cases.show({ crn }))
+      if (!data) {
+        addGenericErrorToFlash(req, 'Session expired')
+        return res.redirect(uiPaths.publicProtectionCheck.start({ crn }))
+      }
 
       const { data: caseData } = await this.casesService.getCase(token, crn)
 
@@ -134,6 +141,7 @@ export default class PublicProtectionCheckController {
         pageTitle: 'Check your answers',
         submitButtonText: 'Submit',
         tableRows,
+        ...fetchErrorsAndUserInput(req),
       })
     }
   }
@@ -145,21 +153,20 @@ export default class PublicProtectionCheckController {
 
       const data = this.formData.get(crn, req.session)
       if (!data) return res.redirect(uiPaths.cases.show({ crn }))
-
-      const pages = publicProtectionQuestionPages('', data)
-      for (const pageName of Object.keys(pages)) {
-        const page = pages[pageName as PublicProtectionCheckPageName] as QuestionPage
-        if (!validateAndFlashErrors(req, validateBody(page, data)))
-          return res.redirect(uiPaths.publicProtectionCheck.questions({ crn, page: pageName }))
-      }
       const { seriousRisk, controlMeasures, higherSupervision } = data
       const command: PpcCommand = {
         practicalSupportSufficient: seriousRisk === 'no',
         supervisionRequired: higherSupervision === 'yes',
         controlMeasuresSuitable: controlMeasures === 'yes',
       }
-      await this.publicProtectionCheckService.submit(token, crn, command)
-      return res.redirect(uiPaths.publicProtectionCheck.show({ crn }))
+      try {
+        await this.publicProtectionCheckService.submit(token, crn, command)
+
+        return res.redirect(uiPaths.publicProtectionCheck.show({ crn }))
+      } catch {
+        addGenericErrorToFlash(req, 'There was a problem saving your information.')
+        return res.redirect(uiPaths.publicProtectionCheck.checkYourAnswers({ crn }))
+      }
     }
   }
 
@@ -187,7 +194,7 @@ export default class PublicProtectionCheckController {
 
       return res.render('pages/public-protection-check/show', {
         serviceStatus,
-        surveyLink: '#',
+        surveyLink: '#', // TODO: Yet to be defined
         casePageLink: uiPaths.cases.show({ crn }),
         personName: displayName(caseData),
         pageTitle: `Risk level and placement needs: ${pageTitles[serviceStatus]}`,

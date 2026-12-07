@@ -8,7 +8,6 @@ import {
   PublicProtectionCheckPageName,
   publicProtectionCheckPageNames as pageNames,
 } from '../utils/publicProtectionCheck'
-import * as ppcUtils from '../utils/publicProtectionCheck'
 import AuditService from '../services/auditService'
 import CasesService from '../services/casesService'
 import PublicProtectionCheckService from '../services/publicProtectionCheckService'
@@ -31,6 +30,7 @@ const publicProtectionCheckService = mock<PublicProtectionCheckService>()
 const eligibilityService = mock<EligibilityService>()
 
 const casePath = uiPaths.cases.show({ crn })
+const startPath = uiPaths.publicProtectionCheck.start({ crn })
 
 describe('publicProtectionCheckController', () => {
   let request: Request
@@ -85,7 +85,7 @@ describe('publicProtectionCheckController', () => {
       await controller.questionShow(pageName)(request, response, next)
 
       expect(response.render).not.toHaveBeenCalled()
-      expect(response.redirect).toHaveBeenCalledWith(casePath)
+      expect(response.redirect).toHaveBeenCalledWith(startPath)
     })
 
     it.each(pageNames)('the %s question page should render if form data initialised', async pageName => {
@@ -121,7 +121,7 @@ describe('publicProtectionCheckController', () => {
     it('should redirect to the case page if there is no session data', async () => {
       await controller.questionSave('serious-risk')(request, response, next)
 
-      expect(response.redirect).toHaveBeenCalledWith(casePath)
+      expect(response.redirect).toHaveBeenCalledWith(startPath)
     })
 
     it.each(pageNames)('should validate the response from the  %s page and should save the data', async pageName => {
@@ -152,7 +152,7 @@ describe('publicProtectionCheckController', () => {
     it('should redirect back to the case page if there are no form data', async () => {
       await controller.checkYourAnswers()(request, response, next)
 
-      expect(response.redirect).toHaveBeenCalledWith(casePath)
+      expect(response.redirect).toHaveBeenCalledWith(startPath)
     })
 
     const testCases: { formData: PublicProtectionFormData; prevPage: PublicProtectionCheckPageName }[] = [
@@ -186,6 +186,9 @@ describe('publicProtectionCheckController', () => {
           backLinkHref: uiPaths.publicProtectionCheck.questions({ crn, page: prevPage }),
           cancelLinkHref: casePath,
           submitButtonText: 'Submit',
+          errorSummary: [],
+          errors: {},
+          userInput: {},
         })
       },
     )
@@ -198,13 +201,17 @@ describe('publicProtectionCheckController', () => {
       expect(response.redirect).toHaveBeenCalledWith(casePath)
     })
 
-    it('should redirect to the relevant form if there is an error an any page', async () => {
+    it('should redirect to the check your answers page if the API errors', async () => {
       setFormData({})
-      jest.spyOn(ppcUtils, 'validateBody').mockReturnValue({ question: 'fail message' })
+      publicProtectionCheckService.submit.mockImplementation(() => {
+        throw new Error('API error')
+      })
 
       await controller.submit()(request, response, next)
-      expect(response.redirect).toHaveBeenCalledWith(
-        uiPaths.publicProtectionCheck.questions({ crn, page: pageNames[0] }),
+      expect(response.redirect).toHaveBeenCalledWith(uiPaths.publicProtectionCheck.checkYourAnswers({ crn }))
+      expect(request.flash).toHaveBeenCalledWith(
+        'errorSummary',
+        '[{"text":"There was a problem saving your information."}]',
       )
     })
 

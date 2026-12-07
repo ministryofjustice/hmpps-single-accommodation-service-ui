@@ -54,6 +54,7 @@ export default {
   static: {
     notAuthorised: path('/not-authorised'),
     maintenance: path('/maintenance'),
+    introduction: path('/introduction'),
   },
   customList: {
     index: customListPath,

@@ -53,6 +53,7 @@ export default {
   user: {
     me: path('/users/me'),
     teams: path('/user/teams'),
+    preferences: path('/users/me/preferences'),
   },
   customList: {
     getCases: path('/case-list/custom'),

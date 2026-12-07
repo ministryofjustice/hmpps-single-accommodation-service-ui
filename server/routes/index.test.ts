@@ -74,6 +74,8 @@ const externalReferralsController = mock<ExternalReferralsController>({
 
 const staticController = mock<StaticController>({
   maintenance: mockHandler,
+  introduction: mockHandler,
+  dismissIntroduction: mockHandler,
 })
 
 const customListController = mock<CustomListController>({

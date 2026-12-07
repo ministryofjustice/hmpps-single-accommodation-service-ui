@@ -1,5 +1,5 @@
 import type { AuthenticationClient } from '@ministryofjustice/hmpps-auth-clients'
-import { ApiResponseDtoListTeamDto, TeamDto } from '@sas/api'
+import { ApiResponseDtoListTeamDto, ApiResponseDtoUserPreferencesDto, TeamDto } from '@sas/api'
 import type { ApiResponseDtoUserDto } from '@sas/api'
 import describeClient from '../testutils/describeClient'
 import UserClient from './userClient'
@@ -68,5 +68,46 @@ describeClient('UserClient', provider => {
 
     const response = await userClient.getMe('test-user-token')
     expect(response).toEqual(body)
+  })
+
+  it('should make a GET request to /users/me/preferences using user token and return the user preferences', async () => {
+    const body = apiResponseFactory.buildResponse<ApiResponseDtoUserPreferencesDto>({
+      tourDismissed: true,
+    })
+
+    await provider.addInteraction({
+      state: 'User exists and has preferences',
+      uponReceiving: 'a request to get the current user preferences',
+      withRequest: {
+        method: 'GET',
+        path: apiPaths.user.preferences({}),
+        headers: { authorization: 'Bearer test-user-token' },
+      },
+      willRespondWith: {
+        status: 200,
+        body,
+      },
+    })
+
+    const response = await userClient.getPreferences('test-user-token')
+    expect(response).toEqual(body)
+  })
+
+  it('should make a PATCH request to /users/me/preferences using user token and update the user preferences', async () => {
+    const command = { tourDismissed: true }
+
+    await provider.addInteraction({
+      state: 'User exists and has preferences',
+      uponReceiving: 'a request to update the current user preferences',
+      withRequest: {
+        method: 'PATCH',
+        path: '/users/me/preferences',
+        headers: { authorization: 'Bearer test-user-token', 'Content-Type': 'application/json' },
+        body: command,
+      },
+      willRespondWith: { status: 204 },
+    })
+
+    await expect(userClient.updatePreferences('test-user-token', command)).resolves.toBeUndefined()
   })
 })

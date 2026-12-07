@@ -1,4 +1,4 @@
-import { ApiResponseDtoListTeamDto } from '@sas/api'
+import { ApiResponseDtoListTeamDto, ApiResponseDtoUserPreferencesDto } from '@sas/api'
 import type { ApiResponseDtoUserDto } from '@sas/api'
 import UserClient from '../data/userClient'
 import UserService from './userService'
@@ -89,5 +89,40 @@ describe('userService', () => {
     userClient.getMe.mockRejectedValue(error)
 
     await expect(userService.getUserLocationCode(token)).rejects.toBe(error)
+  })
+
+  it.each([false, true])('returns preferences with tourDismissed=%s', async tourDismissed => {
+    const preferences = { tourDismissed }
+    userClient.getPreferences.mockResolvedValue(
+      apiResponseFactory.buildResponse<ApiResponseDtoUserPreferencesDto>(preferences),
+    )
+
+    await expect(userService.getPreferences(token)).resolves.toEqual(preferences)
+    expect(userClient.getPreferences).toHaveBeenCalledWith(token)
+  })
+
+  it.each([false, true])('rejects missing preferences (upstream failures present: %s)', async hasFailures => {
+    userClient.getPreferences.mockResolvedValue(
+      apiResponseFactory.withUpstreamFailures<ApiResponseDtoUserPreferencesDto>(hasFailures ? undefined : []),
+    )
+
+    await expect(userService.getPreferences(token)).rejects.toThrow(
+      'Unable to read user preferences from /users/me/preferences',
+    )
+  })
+
+  it('forwards a preferences update to the client', async () => {
+    const command = { tourDismissed: true }
+    userClient.updatePreferences.mockResolvedValue(undefined)
+
+    await expect(userService.updatePreferences(token, command)).resolves.toBeUndefined()
+    expect(userClient.updatePreferences).toHaveBeenCalledWith(token, command)
+  })
+
+  it('propagates a failed preferences update', async () => {
+    const error = new Error('API unavailable')
+    userClient.updatePreferences.mockRejectedValue(error)
+
+    await expect(userService.updatePreferences(token, { tourDismissed: true })).rejects.toBe(error)
   })
 })

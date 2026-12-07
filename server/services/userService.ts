@@ -1,3 +1,4 @@
+import { UpdateUserPreferencesCommand, UserPreferencesDto } from '@sas/api'
 import { UserClient } from '../data'
 
 export default class UserService {
@@ -19,5 +20,19 @@ export default class UserService {
     }
 
     return userLocationCode
+  }
+
+  async getPreferences(token: string): Promise<UserPreferencesDto> {
+    const { data, upstreamFailures } = await this.userClient.getPreferences(token)
+
+    if (upstreamFailures?.length || typeof data?.tourDismissed !== 'boolean') {
+      throw new Error('Unable to read user preferences from /users/me/preferences')
+    }
+
+    return data
+  }
+
+  updatePreferences(token: string, command: UpdateUserPreferencesCommand): Promise<void> {
+    return this.userClient.updatePreferences(token, command)
   }
 }

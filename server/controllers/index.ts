@@ -45,7 +45,7 @@ export const controllers = (services: Services) => ({
     services.casesService,
   ),
   customListController: new CustomListController(services.auditService, services.customListService),
-  staticController: new StaticController(),
+  staticController: new StaticController(services.userService),
 })
 
 export type Controllers = ReturnType<typeof controllers>

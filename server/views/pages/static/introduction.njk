@@ -1,0 +1,79 @@
+{% extends "./layout.njk" %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+
+{% set pageTitle = "Welcome to Find and manage accommodation" %}
+
+{% block staticContent %}
+  {% set bannerHtml %}
+    <p class="govuk-body">You'll only see this welcome screen the first time you use this service</p>
+  {% endset %}
+
+  {{ govukNotificationBanner({
+    html: bannerHtml
+  }) }}
+
+  <h1 class="govuk-heading-l govuk-!-margin-bottom-3">{{ pageTitle }}</h1>
+  <p class="govuk-body-l">A simple way to find, track and manage accommodation</p>
+
+  <img class="govuk-!-margin-bottom-3 govuk-!-width-full" src="/assets/images/introduction-placeholder.png" alt="Introduction video" />
+  <!--<video
+    id="introduction-video"
+    class="govuk-!-margin-bottom-3 govuk-!-width-full"
+    controls
+    playsinline
+    poster="/assets/images/introduction-placeholder.png"
+    preload="metadata"
+    aria-label="Introduction video placeholder"
+   >
+    <source src="/assets/images/introduction-placeholder.png" type="video/webm">
+    Your browser does not support embedded video
+   </video>-->
+
+  <p class="govuk-body">Watch this 1-minute video to discover what FAMA can do and how it can support your work</p>
+
+  <div id="introduction-video-actions" hidden>
+    {{ govukButton({
+      text: "Watch the introduction video",
+      type: "button",
+      attributes: {
+        id: "play-introduction-video",
+        "aria-controls": "introduction-video"
+      }
+    }) }}
+    <p id="introduction-video-status" class="govuk-body" role="status" hidden></p>
+  </div>
+
+  <form method="post" action="{{ paths.static.introduction({}) }}">
+    <input type="hidden" name="_csrf" value="{{ csrfToken }}">
+
+    {{ govukButton({
+      text: "Skip and continue to FAMA",
+      classes: "govuk-button--secondary",
+      preventDoubleClick: true
+    }) }}
+  </form>
+{% endblock %}
+
+{% block bodyEnd %}
+  {{ super() }}
+  <script nonce="{{ cspNonce }}">
+    const video = document.getElementById('introduction-video')
+    const playButton = document.getElementById('play-introduction-video')
+    const status = document.getElementById('introduction-video-status')
+
+    playButton.addEventListener('click', async () => {
+      status.textContent = ''
+
+      try {
+        await video.play()
+      } catch {
+        status.hidden = false
+        status.textContent = 'The video could not be played. You can skip and continue to FAMA.'
+      }
+    })
+
+    document.getElementById('introduction-video-actions').hidden = false
+  </script>
+{% endblock %}

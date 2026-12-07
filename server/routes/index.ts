@@ -34,6 +34,8 @@ export default function routes(services: Services): Router {
   applicationsRoutes(router, applicationsController)
 
   router.get(uiPaths.static.maintenance.pattern, staticController.maintenance())
+  router.get(uiPaths.static.introduction.pattern, staticController.introduction())
+  router.post(uiPaths.static.introduction.pattern, staticController.dismissIntroduction())
 
   return router
 }

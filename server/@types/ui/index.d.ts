@@ -114,7 +114,7 @@ export type RadioItem = {
   }
 }
 
-export type CheckboxItem = {
+export type CheckableItem = {
   text?: string
   html?: string
   value?: string

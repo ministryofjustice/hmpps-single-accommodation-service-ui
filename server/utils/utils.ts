@@ -1,5 +1,5 @@
 import { HtmlContent, TextContent } from '@govuk/ui'
-import { CheckboxItem, ErrorMessages, RadioItem, SelectOption } from '@sas/ui'
+import { CheckableItem, ErrorMessages, RadioItem, SelectOption } from '@sas/ui'
 import { errorDateParts } from './validation'
 
 const properCase = (word: string): string =>
@@ -72,12 +72,12 @@ export const radioItems = (labels: Record<string, string>, selectedValue?: strin
     checked: selectedValue === value,
   }))
 
-export const checkboxItems = (
-  labels: Record<string, string | CheckboxItem>,
+export const checkableItems = (
+  labels: Record<string, string | CheckableItem>,
   selectedValue?: string | string[],
   options: { divider?: string } = {},
-): CheckboxItem[] => {
-  const items: CheckboxItem[] = Object.entries(labels).map(([value, optLabel]) => ({
+): CheckableItem[] => {
+  const items: CheckableItem[] = Object.entries(labels).map(([value, optLabel]) => ({
     value,
     ...(typeof optLabel === 'string' ? { text: optLabel } : optLabel),
     checked: (Array.isArray(selectedValue) ? selectedValue : [selectedValue]).includes(value),

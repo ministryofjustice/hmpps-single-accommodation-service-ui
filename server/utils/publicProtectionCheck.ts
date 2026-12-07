@@ -1,9 +1,9 @@
-import { CheckboxItem, Link, PublicProtectionFormData, RadioItem, StatusCard } from '@sas/ui'
+import { CheckableItem, Link, PublicProtectionFormData, RadioItem, StatusCard } from '@sas/ui'
 import { SummaryListRow } from '@govuk/ui'
 import { CaseDto, PpcServiceResultWrapper, ServiceResultV2 } from '@sas/api'
 import uiPaths from '../paths/ui'
 import { summaryListRow } from './summaryListRow'
-import { checkboxItems, radioItems } from './utils'
+import { checkableItems, radioItems, textContent } from './utils'
 import { serviceStatusTag } from './statusTag'
 
 type PpcStatus = ServiceResultV2['serviceStatus']
@@ -25,7 +25,7 @@ export const publicProtectionCheckStatusCard = (
   const contentMap: Partial<Record<PpcStatus, { heading: string; content: string }>> = {
     PPC_NOT_STARTED: {
       heading: 'CAS applications',
-      content: 'Check public protection needs before you continue to a CAS application.',
+      content: 'Consider risk and placement needs before you start a CAS application.',
     },
     PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED: {
       heading: 'Risk needs managed with enhanced levels of supervision',
@@ -52,8 +52,8 @@ export type Question<T = Record<string, string>> = {
   type: QuestionType
   name: keyof T
   label: string
-  hint?: string
-  items?: (RadioItem | CheckboxItem)[]
+  hint?: { text?: string; html?: string }
+  items?: (RadioItem | CheckableItem)[]
   required?: string
   changeHiddenText?: string
   exitAnswers?: string[]
@@ -80,7 +80,7 @@ export const publicProtectionQuestionPages = (
   data: PublicProtectionFormData,
 ): Record<PublicProtectionCheckPageName, QuestionPage> => ({
   instructions: {
-    pageTitle: 'Consider public protection risk and needs',
+    pageTitle: 'Consider risk and placement needs',
     content:
       `<p class="govuk-body">Before starting any CAS referral, consider the risk this person poses and how these could be managed in a placement.</p>` +
       '<p class="govuk-body">Your input should be based on:</p>' +
@@ -90,13 +90,14 @@ export const publicProtectionQuestionPages = (
       '<li>how risks and needs can be managed in the community</li>' +
       '</ul>' +
       '<p class="govuk-body">Based on your answers, available CAS application routes will be shown.</p>',
+    guidance: `<p class="govuk-body">CAS applications should only be made by the probation practitioner responsible for the case.</p>`,
   },
   'serious-risk': {
-    pageTitle: 'Imminent risk of serious harm',
+    pageTitle: 'Imminent risk of serious harm on release',
     content: '<p class="govuk-body">Some people pose an imminent risk of serious harm to others on release.</p>',
     guidance:
       '<p class="govuk-body">Contributing factors can include:</p>' +
-      '<ul class="govuk-list govuk-list--bullet">' +
+      '<ul class="govuk-list govuk-list--bullet govuk-list--spaced">' +
       '<li>a history of serious offending</li>' +
       '<li>patterns of targeting a specific person</li>' +
       '<li>patterns of indiscriminate violence towards the public</li>' +
@@ -108,6 +109,7 @@ export const publicProtectionQuestionPages = (
         type: 'radio',
         name: 'seriousRisk',
         label: `Does ${personName} pose an imminent risk of serious harm to others on release?`,
+        hint: textContent('Speak to your SPO if you need help answering this question.'),
         items: radioItems({ yes: 'Yes', no: 'No' }, data.seriousRisk),
         required: 'Select whether they pose an imminent risk of serious harm to others on release',
         changeHiddenText: 'whether they pose an imminent risk of serious harm to others on release',
@@ -117,9 +119,7 @@ export const publicProtectionQuestionPages = (
   },
   measures: {
     pageTitle: 'Managing risk and needs',
-    content:
-      `<p class="govuk-body">Consider the level of risk that ${personName} poses</p>` +
-      `<p class="govuk-body">Could stable accommodation, along with appropriate controls and support, be enough to manage ${personName}'s risks and needs?</p>`,
+    content: `<p class="govuk-body">Consider whether stable accommodation, along with appropriate controls and support, will be enough to manage ${personName}'s risks and needs on release.</p>`,
     guidance:
       '<p>This can be things like:</p>' +
       '<h2  class="govuk-heading-m">Control measures</h2>' +
@@ -143,8 +143,9 @@ export const publicProtectionQuestionPages = (
       {
         type: 'radio',
         name: 'controlMeasures',
-        label: `Could licence conditions, along with stable accommodation and support be enough to manage ${personName}'s public protection risk?`,
-        items: checkboxItems(
+        label: `Could licence conditions, along with stable accommodation and support be enough to manage ${personName}'s risk on release?`,
+        hint: textContent('Speak to your SPO if you need help answering this question.'),
+        items: checkableItems(
           {
             yes: 'Yes',
             no: { text: 'No', hint: { text: 'The person needs an enhanced level of supervision and risk management' } },
@@ -160,11 +161,11 @@ export const publicProtectionQuestionPages = (
     ],
   },
   'higher-supervision': {
-    pageTitle: 'Support needs',
+    pageTitle: 'Higher levels of supervision',
     content: `<p class="govuk-body">Some people need more intensive supervision and rehabilitation support to manage public protection risk and needs.</p>`,
     guidance:
       '<p>This are things like:</p>' +
-      '<ul class="govuk-list govuk-list--bullet">' +
+      '<ul class="govuk-list govuk-list--bullet govuk-list--spaced">' +
       '<li>active management in a closely supervised and controlled environment to manage imminent risk of harm</li>' +
       '<li>additional curfews and sign-in conditions</li>' +
       '<li>being subject to an emergency recall evenings and weekends if licence conditions are breached</li>' +
@@ -174,8 +175,9 @@ export const publicProtectionQuestionPages = (
       {
         type: 'radio',
         name: 'higherSupervision',
-        label: `Do you still think enhanced supervision and engagement in rehabilitative work is needed to manage ${personName}'s public protection risk?`,
-        items: checkboxItems(
+        label: `Do you still think enhanced supervision and engagement in rehabilitative work is needed to manage ${personName}'s risk on release?`,
+        hint: textContent('Speak to your SPO if you need help answering this question.'),
+        items: checkableItems(
           {
             yes: 'Yes',
             no: { text: 'No', hint: { text: 'Risks can be appropriately managed through other control measures' } },

@@ -2425,7 +2425,7 @@ exports[`eligibilityToEligibilityCards returns an array of eligibility card obje
   {
     "content": [
       {
-        "text": "Check public protection needs before you continue to a CAS application.",
+        "text": "Consider risk and placement needs before you start a CAS application.",
       },
     ],
     "heading": "CAS applications",

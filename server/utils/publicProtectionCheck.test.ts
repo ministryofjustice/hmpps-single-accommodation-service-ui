@@ -8,7 +8,7 @@ import {
   validateBody,
 } from './publicProtectionCheck'
 import { caseFactory, questionPageFactory } from '../testutils/factories'
-import { checkboxItems } from './utils'
+import { checkableItems, textContent } from './utils'
 import { questionFactory } from '../testutils/factories/questionPage'
 
 const testPage = (data: Record<string, string>): QuestionPage => ({
@@ -19,7 +19,7 @@ const testPage = (data: Record<string, string>): QuestionPage => ({
       type: 'radio',
       name: 'radioQuestion' as keyof PublicProtectionFormData,
       label: `Radio question`,
-      items: checkboxItems(
+      items: checkableItems(
         {
           option1: 'Option 1',
           option2: 'Option 2',
@@ -32,8 +32,8 @@ const testPage = (data: Record<string, string>): QuestionPage => ({
       type: 'checkBox',
       name: 'cbQuestion' as keyof PublicProtectionFormData,
       label: `Checkbox question`,
-      hint: 'Question hint',
-      items: checkboxItems(
+      hint: textContent('Question hint'),
+      items: checkableItems(
         {
           option1: 'Option 1',
           option2: 'Option 2',

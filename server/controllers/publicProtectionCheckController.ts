@@ -181,7 +181,7 @@ export default class PublicProtectionCheckController {
 
       const pageTitles: Partial<Record<ServiceResultV2['serviceStatus'], string>> = {
         PPC_COMPLETED_PUBLIC_PROTECTION_NOT_REQUIRED: 'No imminent risk of serious harm',
-        PPC_NOT_REQUIRED: 'Control measures and support', // TODO: Correct the invalid service status once the API handle three states e.g. PPC_COMPLETED_CONTROL_MEASURES
+        PPC_NOT_REQUIRED: 'Control measures and support', // TODO: Correct the invalid service status once the API handles three states e.g. PPC_COMPLETED_CONTROL_MEASURES
         PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED: 'Enhanced levels of supervision',
       }
 

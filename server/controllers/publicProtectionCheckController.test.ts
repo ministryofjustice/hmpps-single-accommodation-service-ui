@@ -167,7 +167,15 @@ describe('publicProtectionCheckController', () => {
       'should render the check your answers page with a backlink to the last completed page ($prevPage)',
       async ({ formData, prevPage }) => {
         setFormData(formData)
+
         await controller.checkYourAnswers()(request, response, next)
+
+        expect(auditService.logPageView).toHaveBeenCalledWith('PUBLIC_PROTECTION_CHECK_CHECK_YOUR_ANSWERS', {
+          correlationId: 'request-id',
+          who: 'user1',
+          subjectId: 'C12345',
+        })
+
         expect(response.render).toHaveBeenCalledWith('pages/public-protection-check/question', {
           pageTitle: 'Check your answers',
           tableRows: checkYourAnswersRows(

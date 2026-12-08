@@ -74,14 +74,16 @@ const hintForDTR = (result: ServiceResultV2) => {
 export const dutyToReferStatusCard = (crn?: string, dutyToRefer?: DtrServiceResultWrapper): StatusCard => {
   const { serviceResult } = dutyToRefer || {}
   const { serviceStatus } = serviceResult || {}
+  const isInline = serviceStatus === 'DTR_NOT_REQUIRED'
 
   return {
     heading: 'Duty to Refer (DTR)',
-    inactive: serviceStatus === 'DTR_NOT_REQUIRED',
+    inactive: isInline,
     hint: hintForDTR(serviceResult),
-    status: serviceStatusTag(serviceStatus),
+    status: isInline ? undefined : serviceStatusTag(serviceStatus),
     details: detailsForStatus(dutyToRefer),
     links: linksForStatus(dutyToRefer, crn),
+    inline: isInline,
   }
 }
 
@@ -99,6 +101,7 @@ export const linksForStatus = (dtr?: DtrServiceResultWrapper, crn?: string): Lin
     case 'DTR_ACCEPTED':
     case 'DTR_SUBMITTED':
       return [link]
+    case 'DTR_NOT_REQUIRED':
     case 'DTR_NOT_STARTED':
     case 'DTR_UPCOMING':
       return [{ text: 'Add referral details', href: uiPaths.dutyToRefer.submission({ crn }) }]

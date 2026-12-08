@@ -57,6 +57,7 @@ export interface StatusCard {
   content?: TextOrHtmlContent[]
   status?: StatusTag
   links?: Link[]
+  inline?: boolean
 }
 
 export type Link = {

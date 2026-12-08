@@ -314,7 +314,12 @@ exports[`duty to refer utils dutyToReferStatusCard returns a UPCOMING duty to re
   "heading": "Duty to Refer (DTR)",
   "hint": "Start referral from 23 February 2026 (in 75 days).",
   "inactive": false,
-  "links": [],
+  "links": [
+    {
+      "href": "/cases/CRN123/dtr/submission",
+      "text": "Add referral details",
+    },
+  ],
   "status": {
     "colour": "yellow",
     "text": "Upcoming",

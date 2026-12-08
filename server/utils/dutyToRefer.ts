@@ -100,6 +100,7 @@ export const linksForStatus = (dtr?: DtrServiceResultWrapper, crn?: string): Lin
     case 'DTR_SUBMITTED':
       return [link]
     case 'DTR_NOT_STARTED':
+    case 'DTR_UPCOMING':
       return [{ text: 'Add referral details', href: uiPaths.dutyToRefer.submission({ crn }) }]
     default:
       return []

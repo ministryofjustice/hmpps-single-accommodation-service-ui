@@ -158,7 +158,7 @@ describe('duty to refer utils', () => {
         dtr: dtrServiceResultFactory.accepted().build(),
       },
       { status: 'not required', expectedLinks: [], dtr: dtrServiceResultFactory.notRequired().build() },
-      { status: 'upcoming', expectedLinks: [], dtr: dtrServiceResultFactory.upcoming().build() },
+      { status: 'upcoming', expectedLinks: ['Add referral details'], dtr: dtrServiceResultFactory.upcoming().build() },
       { status: 'undefined', expectedLinks: [], dtr: undefined },
     ])('returns links $links for status $status', ({ expectedLinks, dtr }) => {
       const links = linksForStatus(dtr, 'CRN123').map(link => link.text)

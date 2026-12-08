@@ -99,5 +99,6 @@ export type ServiceResultV2 = {
     | 'SEXUAL_OFFENCE_REGISTRATIONS_PRESENT'
     | 'IN_PRISON_NO_RELEASE_DATE'
     | 'HAS_NO_ROSH_LEVEL'
+    | 'HAS_NO_HIGH_ROSH_LEVEL'
   >
 }

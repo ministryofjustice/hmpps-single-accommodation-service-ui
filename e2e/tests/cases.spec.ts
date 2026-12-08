@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test'
-// eslint-disable-next-line import/no-extraneous-dependencies
+
 import { minutesToMilliseconds } from '@ministryofjustice/hmpps-probation-integration-e2e-tests/steps/delius/utils/date-time'
 import { test } from '../test'
 import { signIn } from '../steps/signIn'

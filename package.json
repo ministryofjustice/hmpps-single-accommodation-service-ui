@@ -204,6 +204,7 @@
     "test-exclude": {
       "glob": "14.0.6",
       "minimatch": "11.0.10"
-    }
+    },
+    "domutils": "4.1.0"
   }
 }

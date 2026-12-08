@@ -1,4 +1,4 @@
-/* eslint-disable import/no-extraneous-dependencies,no-console */
+/* eslint-disable no-console */
 import { expect, test } from '@playwright/test'
 import { join } from 'node:path'
 import { readFileSync } from 'fs'

@@ -1,5 +1,5 @@
 import { expect, Page } from '@playwright/test'
-// eslint-disable-next-line import/no-extraneous-dependencies
+
 import {
   minutesToMilliseconds,
   secondsToMilliseconds,

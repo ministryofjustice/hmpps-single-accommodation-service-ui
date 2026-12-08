@@ -1,7 +1,7 @@
 /* istanbul ignore file */
 
 import type { Request, Response, NextFunction } from 'express'
-import { HTTPError } from 'superagent'
+import type { HTTPError } from 'superagent'
 import { SanitisedError } from '@ministryofjustice/hmpps-rest-client'
 import logger from '../logger'
 import paths from './paths/ui'

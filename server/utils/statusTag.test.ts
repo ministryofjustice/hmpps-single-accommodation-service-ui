@@ -129,12 +129,12 @@ describe('status tags', () => {
     })
   })
 
-  it('uses the V2 tag for a duty to refer eligibility card', () => {
+  it('does not show a status tag when duty to refer is not required', () => {
     const card = dutyToReferStatusCard('X123456', {
       serviceResult: { serviceStatus: 'DTR_NOT_REQUIRED', failureReasons: [] },
       actionPosition: -1,
     })
 
-    expect(card.status).toEqual({ text: 'Not required', colour: 'grey' })
+    expect(card.status).toBeUndefined()
   })
 })

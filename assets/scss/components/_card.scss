@@ -74,6 +74,12 @@
   border-left: 1px solid govuk-colour('black', $variant: 'tint-80');
 }
 
+.sas-card--inline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
 .sas-card-summary-list {
   @include govuk-font($size: 16);
   display: grid;

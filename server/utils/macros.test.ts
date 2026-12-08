@@ -142,6 +142,15 @@ describe('Macros', () => {
       expect(statusCard(card)).toMatchSnapshot()
     })
 
+    it('removes the heading bottom margin on an inline status card', () => {
+      const card: StatusCard = {
+        heading: 'Foo',
+        inline: true,
+      }
+
+      expect(statusCard(card)).toContain('class="govuk-heading-m govuk-!-margin-bottom-0"')
+    })
+
     it('renders a status card with full information', () => {
       const card: StatusCard = {
         heading: 'Foo',

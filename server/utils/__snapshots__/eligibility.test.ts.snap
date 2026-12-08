@@ -2460,6 +2460,7 @@ exports[`eligibilityToEligibilityCards returns an array of eligibility card obje
     "heading": "Duty to Refer (DTR)",
     "hint": undefined,
     "inactive": false,
+    "inline": false,
     "links": [
       {
         "href": "/cases/X123456/dtr/some-id/details",

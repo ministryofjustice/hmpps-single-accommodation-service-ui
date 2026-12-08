@@ -157,7 +157,11 @@ describe('duty to refer utils', () => {
         expectedLinks: ['View referral'],
         dtr: dtrServiceResultFactory.accepted().build(),
       },
-      { status: 'not required', expectedLinks: [], dtr: dtrServiceResultFactory.notRequired().build() },
+      {
+        status: 'not required',
+        expectedLinks: ['Add referral details'],
+        dtr: dtrServiceResultFactory.notRequired().build(),
+      },
       { status: 'upcoming', expectedLinks: ['Add referral details'], dtr: dtrServiceResultFactory.upcoming().build() },
       { status: 'undefined', expectedLinks: [], dtr: undefined },
     ])('returns links $links for status $status', ({ expectedLinks, dtr }) => {

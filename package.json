@@ -182,7 +182,7 @@
     "jest-pact": "^0.14.0",
     "jsonwebtoken": "^9.0.3",
     "lint-staged": "^17.6.3",
-    "nock": "^14.0.17",
+    "nock": "^15.0.7",
     "openapi-typescript-codegen": "^0.31.0",
     "playwright-ctrf-json-reporter": "0.3.0",
     "prettier": "^3.10.1",

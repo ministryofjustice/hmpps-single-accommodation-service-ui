@@ -22,9 +22,9 @@ make the necessary changes, rather than only suggesting them.
    scoped styles and explicit errors for unsupported input. Do not introduce
    runtime server dependencies, credentials or external assets.
 5. Add or update tests for affected scenarios and parity with real UI rendering.
-   Keep existing size and readability checks. If generation cannot support a new
-   template or dynamic CSS pattern, fix its discovery or safelist as appropriate
-   rather than maintaining a second implementation.
+   Keep existing size and readability checks; the generated CSS is minified. If generation cannot support a new template or dynamic CSS pattern,
+   fix its discovery or safelist as appropriate rather than maintaining a second
+   implementation.
 
 ## Validate
 

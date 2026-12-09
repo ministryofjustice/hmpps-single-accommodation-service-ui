@@ -189,7 +189,7 @@
     "@opentelemetry/core@^2": "2.12.1",
     "del": {
       "rimraf": {
-        "glob": "14.0.6"
+        "glob": "15.0.0"
       }
     },
     "glob@^13": "14.0.6",
@@ -197,12 +197,12 @@
     "moment": "^2.31.0",
     "mv": {
       "rimraf": {
-        "glob": "14.0.6"
+        "glob": "15.0.0"
       }
     },
     "tar": "^8.0.5",
     "test-exclude": {
-      "glob": "14.0.6",
+      "glob": "15.0.0",
       "minimatch": "11.0.10"
     },
     "domutils": "4.1.0"

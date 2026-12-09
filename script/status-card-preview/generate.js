@@ -144,18 +144,15 @@ async function generate() {
       collect(node.template.value)
     })
   })
-  const compiledTemplates = []
-  const templateSources = [...templates]
+  const compiledTemplates = [...templates]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([name, source]) => {
       const compiled = nunjucks.precompileString(source, {
         name,
         wrapper: entries => `(function() { ${entries[0].template} })()`,
       })
-      compiledTemplates.push(`${JSON.stringify(name)}: ${compiled}`)
-      return `/* Source: ${name}\n${source.replace(/\*\//g, '* /')}\n*/`
+      return `${JSON.stringify(name)}: ${compiled}`
     })
-    .join('\n\n')
 
   const compactTemplates = await esbuild.transform(
     `const statusCardPreviewTemplates = {${compiledTemplates.join(',\n')}};`,
@@ -245,9 +242,7 @@ async function generate() {
     minifySyntax: true,
     target: 'es2020',
   })
-  const script = `/* Original template sources */
-${templateSources}
-/* Readable UI logic and graph integration */
+  const script = `/* Readable UI logic and graph integration */
 ${browser.outputFiles[0].text}
 function statusCardPreview(outcome, failureReasons) {
   return StatusCardPreview.statusCardPreview(outcome, failureReasons, data.statuses);
@@ -262,7 +257,7 @@ function statusCardTag(outcome) {
 <style>__COMPACT_STYLES__</style>
 <script>/* Compact third-party runtime: Nunjucks slim and URL path helpers. */
 __COMPACT_RUNTIME__
-/* Compact compiled templates; original sources are retained below. */
+/* Compact compiled templates. */
 __COMPACT_TEMPLATES__
 ${script.replace(/<\/script/gi, '<\\/script')}</script>
 `

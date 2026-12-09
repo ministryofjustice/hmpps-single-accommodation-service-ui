@@ -53,10 +53,19 @@
     "transform": {
       "^.+\\.(tsx|js)?$": [
         "ts-jest"
+      ],
+      "[/\\\\]node_modules[/\\\\]path-to-regexp[/\\\\].+\\.js$": [
+        "ts-jest",
+        {
+          "tsconfig": {
+            "allowJs": true,
+            "module": "CommonJS"
+          }
+        }
       ]
     },
     "transformIgnorePatterns": [
-      "node_modules/(?!@faker-js).+"
+      "node_modules/(?!@faker-js|path-to-regexp/).+"
     ],
     "collectCoverage": true,
     "collectCoverageFrom": [

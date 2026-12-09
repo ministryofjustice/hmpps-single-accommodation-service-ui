@@ -5,6 +5,7 @@ const proposedAddressesPath = casesPath.path(':crn/proposed-addresses')
 const currentAddressPath = casesPath.path(':crn/current-address')
 const dutyToReferPath = casesPath.path(':crn/dtr')
 const externalReferralsPath = casesPath.path(':crn/external-referrals')
+const eligibilityOverridePath = casesPath.path(':crn/eligibility-override')
 const customListPath = path('/custom-list')
 
 export default {
@@ -59,5 +60,8 @@ export default {
     index: customListPath,
     addCrns: customListPath.path('add-crns'),
     confirmation: customListPath.path('confirmation'),
+  },
+  eligibilityOverride: {
+    index: eligibilityOverridePath,
   },
 }

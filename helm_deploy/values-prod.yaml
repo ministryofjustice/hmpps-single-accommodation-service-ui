@@ -21,6 +21,9 @@ generic-service:
     OS_DATAHUB_API_URL: "https://api.os.uk"
     DELIUS_URL: "https://ndelius.probation.service.justice.gov.uk"
     SAS_ALLOWED_ROLES: "ROLE_SINGLE_ACCOMMODATION_SERVICE_PROBATION_PRACTITIONER"
+    CAS1_URL: 'https://approved-premises.hmpps.service.justice.gov.uk/'
+    CAS2_URL: 'https://short-term-accommodation-cas-2.hmpps.service.justice.gov.uk/'
+    CAS3_URL: 'https://transitional-accommodation.hmpps.service.justice.gov.uk/'
     MAINTENANCE_MODE: "true"
     HIDE_MANUAL_ADDRESS_ENTRY: "true"
     CAS2_ENABLED: "false"

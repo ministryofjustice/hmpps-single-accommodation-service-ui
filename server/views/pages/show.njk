@@ -10,6 +10,7 @@
 
 {% set pageTitle = "Profile" %}
 {% set mainClasses = "sas-profile-page" %}
+{% set overrideLinkHref = paths.eligibilityOverride.index({crn: caseData.crn}) %}
 
 {% block content %}
   {% if upstreamFailures | length %}
@@ -59,6 +60,9 @@
             {{ statusCard(card) }}
           {% endfor %}
         {% endif %}
+        <p class="govuk-body govuk-!-margin-top-5">You can make an application outside the standard eligibility criteria. You will need to provide a reason for the application and details of who approved it to
+        <a class="govuk-link govuk-link--no-visited-state" href="{{ overrideLinkHref }}">start a CAS application</a>.
+        </p>
       </section>
 
       <section class="govuk-!-margin-top-8">

@@ -149,7 +149,7 @@
     "@opentelemetry/sdk-trace": "3.1.0",
     "@pact-foundation/pact": "17.1.4",
     "@pactflow/openapi-pact-comparator": "^2.6.0",
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.65.1",
     "@tsconfig/node24": "^24.0.6",
     "@types/bunyan": "^1.8.11",
     "@types/bunyan-format": "^0.2.9",

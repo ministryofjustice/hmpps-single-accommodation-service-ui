@@ -170,8 +170,11 @@ describe('generated status card preview', () => {
   it('keeps unused CSS and the template compiler out of the compact fragment', () => {
     const styles = fragment.match(/<style>([\s\S]*?)<\/style>/)[1]
     expect(Buffer.byteLength(styles)).toBeLessThan(35000)
-    expect(Buffer.byteLength(fragment)).toBeLessThan(190000)
-    expect(fragment.split('\n').length).toBeLessThan(3500)
+    expect(Buffer.byteLength(fragment)).toBeLessThan(175000)
+    expect(fragment.split('\n').length).toBeLessThan(1500)
+    expect(fragment).not.toContain(
+      `<article class="sas-card{{ cardClass }}{{ ' sas-card--inline' if cardData.inline }}">`,
+    )
     expect(styles).not.toContain('govuk-\\!-padding-top-9')
     expect(styles).toContain('govuk-\\!-margin-bottom-0')
     expect(styles).toContain('govuk-\\!-margin-bottom-1')
@@ -189,7 +192,6 @@ describe('generated status card preview', () => {
     const cardLayoutRules = styles.match(/[^{}]*\.sas-card__(?:head|footer)[^{}]*\{[^}]*\}/g)
     expect(cardLayoutRules).toHaveLength(2)
     cardLayoutRules.forEach(rule => expect(rule).not.toMatch(/flex-wrap\s*:\s*wrap/))
-    expect(fragment).toContain(`<article class="sas-card{{ cardClass }}{{ ' sas-card--inline' if cardData.inline }}">`)
     const readable = fragment
       .replace(/<style>[\s\S]*?<\/style>/, '')
       .replace(/var StatusCardPreviewDependencies=[^\n]*/g, '')

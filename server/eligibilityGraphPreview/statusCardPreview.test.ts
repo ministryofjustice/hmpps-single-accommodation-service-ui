@@ -170,7 +170,7 @@ describe('generated status card preview', () => {
   it('keeps unused CSS and the template compiler out of the compact fragment', () => {
     const styles = fragment.match(/<style>([\s\S]*?)<\/style>/)[1]
     expect(Buffer.byteLength(styles)).toBeLessThan(35000)
-    expect(Buffer.byteLength(fragment)).toBeLessThan(200000)
+    expect(Buffer.byteLength(fragment)).toBeLessThan(190000)
     expect(fragment.split('\n').length).toBeLessThan(3500)
     expect(styles).not.toContain('govuk-\\!-padding-top-9')
     expect(styles).toContain('govuk-\\!-margin-bottom-0')

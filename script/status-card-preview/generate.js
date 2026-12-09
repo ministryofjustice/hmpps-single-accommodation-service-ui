@@ -159,7 +159,7 @@ async function generate() {
 
   const compactTemplates = await esbuild.transform(
     `const statusCardPreviewTemplates = {${compiledTemplates.join(',\n')}};`,
-    { minifyWhitespace: true, minifySyntax: true, target: 'es2020', supported: { 'template-literal': false } },
+    { minify: true, target: 'es2020', supported: { 'template-literal': false } },
   )
   const dependencies = new Map()
   sharedSource.statements.filter(ts.isImportDeclaration).forEach(statement => {

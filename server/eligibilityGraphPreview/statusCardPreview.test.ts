@@ -163,14 +163,14 @@ describe('generated status card preview', () => {
     expect(fragment).not.toContain('@ministryofjustice/frontend/moj/filters/all')
     expect(fragment).toContain('Compact third-party runtime: Nunjucks slim')
     expect(fragment).not.toContain('node_modules/nunjucks/browser/nunjucks.js')
-    expect(fragment).toContain(':is(#panel .result, #panel .trace-update, .status-card-preview) .sas-card')
-    expect(fragment).toContain(':is(#panel .result, #panel .trace-update, .status-card-preview) .govuk-heading-m')
+    expect(fragment).toContain(':is(#panel .result,#panel .trace-update,.status-card-preview) .sas-card')
+    expect(fragment).toContain(':is(#panel .result,#panel .trace-update,.status-card-preview) .govuk-heading-m')
   })
 
-  it('keeps unused CSS and the template compiler out of the readable fragment', () => {
+  it('keeps unused CSS and the template compiler out of the compact fragment', () => {
     const styles = fragment.match(/<style>([\s\S]*?)<\/style>/)[1]
-    expect(Buffer.byteLength(styles)).toBeLessThan(55000)
-    expect(Buffer.byteLength(fragment)).toBeLessThan(215000)
+    expect(Buffer.byteLength(styles)).toBeLessThan(35000)
+    expect(Buffer.byteLength(fragment)).toBeLessThan(200000)
     expect(fragment.split('\n').length).toBeLessThan(3500)
     expect(styles).not.toContain('govuk-\\!-padding-top-9')
     expect(styles).toContain('govuk-\\!-margin-bottom-0')
@@ -188,10 +188,10 @@ describe('generated status card preview', () => {
     const styles = fragment.match(/<style>([\s\S]*?)<\/style>/)[1]
     const cardLayoutRules = styles.match(/[^{}]*\.sas-card__(?:head|footer)[^{}]*\{[^}]*\}/g)
     expect(cardLayoutRules).toHaveLength(2)
-    cardLayoutRules.forEach(rule => expect(rule).not.toContain('flex-wrap: wrap'))
-    expect(styles).toMatch(/\.sas-card__head\s*\{\n/)
+    cardLayoutRules.forEach(rule => expect(rule).not.toMatch(/flex-wrap\s*:\s*wrap/))
     expect(fragment).toContain(`<article class="sas-card{{ cardClass }}{{ ' sas-card--inline' if cardData.inline }}">`)
     const readable = fragment
+      .replace(/<style>[\s\S]*?<\/style>/, '')
       .replace(/var StatusCardPreviewDependencies=[^\n]*/g, '')
       .replace(/const statusCardPreviewTemplates=[^\n]*/g, '')
     expect(Math.max(...readable.split('\n').map(line => line.length))).toBeLessThan(500)

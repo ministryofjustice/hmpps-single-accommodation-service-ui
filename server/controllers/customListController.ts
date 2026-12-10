@@ -58,10 +58,9 @@ export default class CustomListController {
         correlationId: req.id,
       })
       const { errors, errorSummary, userInput } = fetchErrorsAndUserInput(req)
-      const crnList =
-        userInput?.crnList ?? (await this.customListService.getCustomListCrns(token)).data.map(c => c).join('\n')
+      const crnList = userInput?.crnList ?? (await this.customListService.getCustomListCrns(token)).data
       return res.render('pages/customList/addCrns', {
-        crnList,
+        crnList: Array.isArray(crnList) ? crnList.join('\n') : crnList,
         backLinkHref: uiPaths.customList.index.pattern,
         errors,
         errorSummary,

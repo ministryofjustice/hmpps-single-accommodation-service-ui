@@ -193,7 +193,7 @@ test.describe('custom list', () => {
     // THEN I should see the add crns custom list page
     const addCrnsPage = await CreateListPage.verifyOnPage(page)
     // AND I should see the pre-populated CRNs in the input field
-    await addCrnsPage.verifyTextInput('Add CRNs', 'X123456,X654321')
+    await addCrnsPage.verifyTextInput('Add CRNs', 'X123456\nX654321')
 
     // When I change a CRN on the list
     await addCrnsPage.completeInputByLabel('Add CRNs', 'X123456,X987654')

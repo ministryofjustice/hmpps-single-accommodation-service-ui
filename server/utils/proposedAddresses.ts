@@ -122,18 +122,18 @@ export const checkYourAnswersRows = (
     address: [
       summaryListRow('Address', addressParts.join('<br />'), {
         type: 'html',
-        actions: [{ text: 'Change', href: changeAddressLink }],
+        actions: [changeAction(changeAddressLink)],
       }),
     ],
     supportingInfo: [
       summaryListRow(
         'Living arrangement',
         accommodationTypes.find(type => type.code === sessionData.accommodationTypeCode).name,
-        { type: 'html', actions: [{ text: 'Change', href: uiPaths.proposedAddresses.type({ crn }) }] },
+        { type: 'html', actions: [changeAction(uiPaths.proposedAddresses.type({ crn }))] },
       ),
       summaryListRow('Address checks', formatStatusWithReason(sessionData), {
         type: 'html',
-        actions: [{ text: 'Change', href: uiPaths.proposedAddresses.status({ crn }) }],
+        actions: [changeAction(uiPaths.proposedAddresses.status({ crn }))],
       }),
     ],
   }
@@ -145,7 +145,7 @@ export const checkYourAnswersRows = (
         formatProposedAddressNextAccommodation(sessionData.nextAccommodationStatus),
         {
           type: 'html',
-          actions: [{ text: 'Change', href: uiPaths.proposedAddresses.nextAccommodation({ crn }) }],
+          actions: [changeAction(uiPaths.proposedAddresses.nextAccommodation({ crn }))],
         },
       ),
     )
@@ -153,6 +153,12 @@ export const checkYourAnswersRows = (
 
   return rows
 }
+
+const changeAction = (href: string): SummaryListActionItem => ({
+  text: 'Change',
+  href,
+  classes: 'govuk-link--no-visited-state',
+})
 
 const formatStatusWithReason = ({
   verificationStatus,

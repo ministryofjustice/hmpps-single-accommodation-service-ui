@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# Check a snapshot of a commit in a disposable worktree, never the active worktree.
+# Check a snapshot of a commit in a disposable worktree.
 set -u
 
 # Git exports these when invoking hooks; they must not leak into the worktree.

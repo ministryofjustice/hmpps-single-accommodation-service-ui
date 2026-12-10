@@ -107,7 +107,7 @@ Commit hooks have been set up to run linters, typecheck and unit tests on commit
 To try an opt-in conflict check, run:
 
 ```shell
-sh script/check-rebase
+sh script/check-rebase.sh
 ```
 
 It fetches `origin/main` and attempts a rebase of the current commit in a
@@ -122,14 +122,16 @@ To check after each commit and offer to rebase the current branch when the
 trial succeeds, install the opt-in post-commit hook:
 
 ```shell
-ln -s "$(git rev-parse --show-toplevel)/script/post-commit" "$(git rev-parse --git-path hooks/post-commit)"
+ln -s "$(git rev-parse --show-toplevel)/script/post-commit.sh" "$(git rev-parse --git-path hooks/post-commit)"
 ```
 
 Run this from the repository root. This is separate from the existing pre-commit
 hooks. The command won't overwrite an existing post-commit hook; if you have
 one, integrate the script with it instead. Git hooks are local to your clone.
-`script/post-commit` calls `script/check-rebase`; additional post-commit commands
-can be added to the hook separately.
+`script/post-commit.sh` calls `script/check-rebase.sh`; additional post-commit
+commands can be added to the hook separately. If you installed the earlier
+`script/post-commit` hook, remove its old symlink before running the command
+above.
 
 The commit waits for the fetch, trial and, if you confirm, rebase to finish.
 The prompt defaults to no; if there is no interactive terminal, the hook

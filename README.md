@@ -118,8 +118,8 @@ conflicts and 2 for a check failure. Fetching updates local remote tracking
 information and requires network access. The result is a snapshot: main or
 your branch can change after the check.
 
-To run it after each commit without making the commit wait, install the opt-in
-post-commit hook:
+To check after each commit and automatically rebase the current branch when
+the trial succeeds, install the opt-in post-commit hook:
 
 ```shell
 ln -s "$(git rev-parse --show-toplevel)/script/post-commit" "$(git rev-parse --git-path hooks/post-commit)"
@@ -129,12 +129,23 @@ Run this from the repository root. This is separate from the existing pre-commit
 hooks. The command won't overwrite an existing post-commit hook; if you have
 one, integrate the script with it instead. Git hooks are local to your clone.
 
-On macOS this also attempts a notification for conflicts or check failures;
-notifications may need to be enabled. The check prints its result to the
-console in the background, so output may appear after your commit finishes or
-while you are typing. Some IDEs may not display background hook output. To stop
-the check, remove the installed post-commit symlink. If you switch to a branch
-without the script, the symlink won't run until you switch back.
+The commit waits for the fetch, trial and rebase to finish. The hook skips
+`main`, detached HEADs, dirty working trees (including untracked files), ongoing
+Git operations and branches with merge commits to replay. It uses the fetched
+`origin/main` snapshot and never rebases local `main` or another branch. If the
+trial finds conflicts, it reports them without touching your branch. If the
+actual rebase fails unexpectedly, inspect `git status`; you may need to resolve
+the failure or run `git rebase --abort`.
+
+The rebase rewrites commit IDs. If the branch was already pushed, a subsequent
+push may need `git push --force-with-lease`; take care with shared branches.
+Git's commit summary can still show the original commit ID; use
+`git log -1` to see the new one.
+The automatic rebase honours commit-signing configuration but disables Git hooks
+for the rebase itself. On macOS, the hook also attempts a notification for
+conflicts or failures; notifications may need to be enabled. To stop the check,
+remove the installed post-commit symlink. If you switch to a branch without the
+script, the symlink won't run until you switch back.
 
 ### Generate the eligibility graph card preview
 

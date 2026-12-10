@@ -149,9 +149,24 @@ Git's commit summary can still show the original commit ID; use
 `git log -1` to see the new one.
 The automatic rebase honours commit-signing configuration but disables Git hooks
 for the rebase itself. On macOS, the hook also attempts a notification for
-conflicts or failures; notifications may need to be enabled. To stop the check,
-remove the installed post-commit symlink. If you switch to a branch without the
-script, the symlink won't run until you switch back.
+conflicts or failures; notifications may need to be enabled. If you switch to a
+branch without the script, the symlink won't run until you switch back.
+
+To stop the check, first inspect the installed hook from the repository root:
+
+```shell
+ls -l "$(git rev-parse --git-path hooks/post-commit)"
+```
+
+If it is the symlink pointing to this project's `script/post-commit.sh`, remove
+the symlink with:
+
+```shell
+rm "$(git rev-parse --git-path hooks/post-commit)"
+```
+
+This removes the link, not the script. Don't run the removal command if the
+hook is a different file or symlink you want to keep.
 
 ### Generate the eligibility graph card preview
 

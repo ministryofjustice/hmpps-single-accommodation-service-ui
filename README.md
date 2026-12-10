@@ -118,40 +118,22 @@ conflicts and 2 for a check failure. Fetching updates local remote tracking
 information and requires network access. The result is a snapshot: main or
 your branch can change after the check.
 
-To experiment with running it after each commit without making the commit wait,
-add the following to your **local** post-commit hook (`git rev-parse --git-path
-hooks/post-commit`). Preserve any existing hook contents. If you have configured
-`core.hooksPath`, use its `post-commit` file instead. Ensure the hook has a
-`#!/bin/sh` first line and is executable.
+To run it after each commit without making the commit wait, install the opt-in
+post-commit hook:
 
 ```shell
-commit=$(git rev-parse HEAD)
-log="$(git rev-parse --git-path "rebase-check-$commit.log")"
-(
-  if sh "$(git rev-parse --show-toplevel)/script/check-rebase" "$commit" >"$log" 2>&1; then
-    exit 0
-  else
-    result=$?
-  fi
-  if [ "$result" -eq 1 ]; then
-    message="Rebase conflicts found. See $log"
-  else
-    message="Rebase check could not complete. See $log"
-  fi
-  if command -v osascript >/dev/null 2>&1; then
-    osascript -e 'on run argv' \
-      -e 'display notification (item 1 of argv) with title "Git rebase check"' \
-      -e 'end run' "$message" >>"$log" 2>&1 ||
-      echo "Could not display notification." >>"$log"
-  fi
-) </dev/null >/dev/null 2>&1 &
-echo "Rebase check running in background; see $log"
+ln -s "$(git rev-parse --show-toplevel)/script/post-commit" "$(git rev-parse --git-path hooks/post-commit)"
 ```
+
+Run this from the repository root. This is separate from the existing pre-commit
+hooks. The command won't overwrite an existing post-commit hook; if you have
+one, integrate the script with it instead. Git hooks are local to your clone.
 
 On macOS this also attempts a notification for conflicts or check failures;
 notifications may need to be enabled. Elsewhere, read the log for the result.
-Each commit gets its own log in the Git directory. Remove the added hook lines
-to stop running checks. This draft does not install or modify hooks automatically.
+Each commit gets its own log in the Git directory. To stop the check, remove
+the installed post-commit symlink. If you switch to a branch without the script,
+the symlink won't run until you switch back.
 
 ### Generate the eligibility graph card preview
 

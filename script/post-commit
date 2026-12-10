@@ -1,0 +1,35 @@
+#!/bin/sh
+
+root=$(git rev-parse --show-toplevel) || exit 0
+commit=$(git rev-parse --verify HEAD) || exit 0
+log=$(git rev-parse --path-format=absolute --git-path "rebase-check-$commit.log") || exit 0
+
+if [ ! -f "$root/script/check-rebase" ]; then
+  echo "Rebase check unavailable: $root/script/check-rebase not found." >&2
+  exit 0
+fi
+
+if ! : >"$log"; then
+  echo "Rebase check unavailable: cannot write to $log." >&2
+  exit 0
+fi
+
+(
+  if sh "$root/script/check-rebase" "$commit" >"$log" 2>&1; then
+    exit 0
+  else
+    result=$?
+  fi
+  if [ "$result" -eq 1 ]; then
+    message="Rebase conflicts found. See $log"
+  else
+    message="Rebase check could not complete. See $log"
+  fi
+  if command -v osascript >/dev/null 2>&1; then
+    osascript -e 'on run argv' \
+      -e 'display notification (item 1 of argv) with title "Git rebase check"' \
+      -e 'end run' "$message" >>"$log" 2>&1 ||
+      echo "Could not display notification." >>"$log"
+  fi
+) </dev/null >/dev/null 2>&1 &
+echo "Rebase check running in background; see $log"

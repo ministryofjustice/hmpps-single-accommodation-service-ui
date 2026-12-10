@@ -1,0 +1,36 @@
+{% extends "pages/public-protection-check/layout.njk" %}
+
+{% set subHeading %}
+ <h2 class="govuk-heading-m">What happens next</h2>
+{% endset %}
+
+{% block content %}
+  {{ super() }}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-one-half">
+      {% if serviceStatus === 'PPC_COMPLETED_PUBLIC_PROTECTION_NOT_REQUIRED' %}
+        <p>Based on your answers, {{ personName }} does not pose an imminent risk of serious harm. Their risks and needs could be met through stable accommodation (such as CAS2 or CAS3) combined with control measures and practical support</p>
+        <p>This means an Approved Premises application is not considered appropriate for this person.</p>
+        {{ subheading }}
+        <p>You can return to the accommodation options and see the CAS applications available for them.</p>
+      {% elseif  serviceStatus === 'PPC_COMPLETED_CONTROL_MEASURES' %}
+        <p>Based on your answers, {{ personName }}'s risks and needs may be met through stable accommodation (such as CAS2 or CAS3) combined with control measures and practical support.</p>
+        <p>This means an Approved Premises application is not considered appropriate for this person.</p>
+        {{ subheading }}
+        <p>You can return to the accommodation options and see the CAS applications available for them.</p>
+      {% elseif serviceStatus === 'PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED' %}
+        <p>Based on your answers, {{ personName }}'s risks and needs require the on-site supervision and risk management provided through an Approved Premises (CAS1) placement.</p>
+        {{ subheading }}
+        <p>You can return to the accommodation options and begin an Approved Premises (CAS1) application.</p>
+      {% endif %}
+
+      <p><a class="govuk-body govuk-link govuk-link--no-visited-state" href="{{ surveyLink }}">What did you think of these questions?</a> (Takes 60 seconds)</p>
+      {{
+        govukButton({
+            text: "Return to accommodation options",
+            href: casePageLink
+        })
+      }}
+    </div>
+  </div>
+{% endblock %}

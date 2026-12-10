@@ -66,8 +66,15 @@ export type Link = {
   external?: boolean
 }
 
+export type PublicProtectionFormData = {
+  seriousRisk?: string
+  controlMeasures?: string
+  higherSupervision?: string
+}
+
 export type MultiPageFormData = {
   proposedAddress?: Record<string, ProposedAddressFormData>
+  publicProtectionChecker?: Record<string, PublicProtectionFormData>
 }
 
 export type GetCasesApiQuery = {
@@ -108,10 +115,14 @@ export type RadioItem = {
   }
 }
 
-export type CheckboxItem = {
-  text: string
-  value: string
+export type CheckableItem = {
+  text?: string
+  html?: string
+  value?: string
   checked?: boolean
+  behaviour?: string
+  divider?: string
+  hint?: { text?: string; html?: string }
 }
 
 export interface SelectOption {

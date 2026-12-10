@@ -49,6 +49,7 @@ export default {
     },
     accommodationHistory: casePath.path('accommodation-history'),
   },
+  publicProtectionChecker: path('/public-protection-checker/:crn'),
   referenceData: path('/reference-data'),
   user: {
     me: path('/users/me'),

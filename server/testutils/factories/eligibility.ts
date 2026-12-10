@@ -12,7 +12,10 @@ export default Factory.define<EligibilityV2Dto>(() => {
   const crs = crsServiceResultFactory.build()
   const dtr = dtrServiceResultFactory.build()
   const pa = { serviceResult: serviceResultFactory.pa().build(), actionPosition: -1 }
-  const ppc = { serviceResult: serviceResultFactory.ppc().build(), actionPosition: -1 }
+  const ppc = {
+    serviceResult: serviceResultFactory.ppc().build({ serviceStatus: 'PPC_NOT_STARTED' }),
+    actionPosition: -1,
+  }
 
   return {
     crn: crn(),

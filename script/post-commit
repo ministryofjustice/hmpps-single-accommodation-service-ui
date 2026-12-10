@@ -1,27 +1,4 @@
 #!/bin/sh
 
 root=$(git rev-parse --show-toplevel) || exit 0
-commit=$(git rev-parse --verify HEAD) || exit 0
-
-if [ ! -f "$root/script/check-rebase" ]; then
-  echo "Rebase check unavailable: $root/script/check-rebase not found." >&2
-  exit 0
-fi
-
-echo "Checking whether the current branch can be rebased onto origin/main."
-if sh "$root/script/check-rebase" --apply "$commit"; then
-  exit 0
-else
-  result=$?
-fi
-if [ "$result" -eq 1 ]; then
-  message="Rebase conflicts found. See console output."
-else
-  message="Automatic rebase skipped or failed. See console output."
-fi
-if command -v osascript >/dev/null 2>&1; then
-  osascript -e 'on run argv' \
-    -e 'display notification (item 1 of argv) with title "Git rebase check"' \
-    -e 'end run' "$message" ||
-    echo "Could not display notification." >&2
-fi
+sh "$root/script/check-rebase" --post-commit

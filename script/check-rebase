@@ -9,6 +9,28 @@ unset GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES
 export GIT_TERMINAL_PROMPT=0
 export SSH_ASKPASS_REQUIRE=never
 
+if [ "${1:-}" = "--post-commit" ]; then
+  commit=$(git rev-parse --verify HEAD) || exit 2
+  echo "Checking whether the current branch can be rebased onto origin/main."
+  if sh "$0" --apply "$commit"; then
+    exit 0
+  else
+    result=$?
+  fi
+  if [ "$result" -eq 1 ]; then
+    message="Rebase conflicts found. See console output."
+  else
+    message="Automatic rebase skipped or failed. See console output."
+  fi
+  if command -v osascript >/dev/null 2>&1; then
+    osascript -e 'on run argv' \
+      -e 'display notification (item 1 of argv) with title "Git rebase check"' \
+      -e 'end run' "$message" ||
+      echo "Could not display notification." >&2
+  fi
+  exit "$result"
+fi
+
 apply=false
 if [ "${1:-}" = "--apply" ]; then
   apply=true

@@ -130,10 +130,11 @@ hooks. The command won't overwrite an existing post-commit hook; if you have
 one, integrate the script with it instead. Git hooks are local to your clone.
 
 On macOS this also attempts a notification for conflicts or check failures;
-notifications may need to be enabled. Elsewhere, read the log for the result.
-Each commit gets its own log in the Git directory. To stop the check, remove
-the installed post-commit symlink. If you switch to a branch without the script,
-the symlink won't run until you switch back.
+notifications may need to be enabled. The check prints its result to the
+console in the background, so output may appear after your commit finishes or
+while you are typing. Some IDEs may not display background hook output. To stop
+the check, remove the installed post-commit symlink. If you switch to a branch
+without the script, the symlink won't run until you switch back.
 
 ### Generate the eligibility graph card preview
 

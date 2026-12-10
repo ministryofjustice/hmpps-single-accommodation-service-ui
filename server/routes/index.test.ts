@@ -11,6 +11,7 @@ import StaticController from '../controllers/staticController'
 import ExternalReferralsController from '../controllers/externalReferralsController'
 import CustomListController from '../controllers/customListController'
 import ApplicationsController from '../controllers/applicationsController'
+import EligibilityOverrideController from '../controllers/eligibilityOverrideController'
 
 const mockHandler = jest.fn(() => (req: Request, res: Response) => res.send('ok'))
 
@@ -89,6 +90,11 @@ const applicationsController = mock<ApplicationsController>({
   saveArrival: mockHandler,
 })
 
+const eligibilityOverrideController = mock<EligibilityOverrideController>({
+  index: mockHandler,
+  submit: mockHandler,
+})
+
 jest.mock('../controllers', () => ({
   controllers: () => ({
     casesController,
@@ -99,6 +105,7 @@ jest.mock('../controllers', () => ({
     externalReferralsController,
     customListController,
     applicationsController,
+    eligibilityOverrideController,
   }),
 }))
 
@@ -115,6 +122,13 @@ afterEach(() => {
 })
 
 describe('Routing', () => {
+  it('routes eligibility override GET and POST requests', async () => {
+    await request(app).get('/cases/X123456/eligibility-override').expect(200)
+    await request(app).post('/cases/X123456/eligibility-override').expect(200)
+    expect(eligibilityOverrideController.index).toHaveBeenCalled()
+    expect(eligibilityOverrideController.submit).toHaveBeenCalled()
+  })
+
   it('GET / should render index page', async () => {
     await request(app)
       .get('/')

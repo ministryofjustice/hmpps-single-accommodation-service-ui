@@ -19,12 +19,15 @@ export default function routes(services: Services): Router {
     dutyToReferController,
     externalReferralsController,
     customListController,
+    eligibilityOverrideController,
     staticController,
   } = controllers(services)
 
   router.get(uiPaths.cases.index.pattern, casesController.index())
   router.get(uiPaths.cases.search.pattern, casesController.search())
   router.get(uiPaths.cases.show.pattern, casesController.show())
+  router.get(uiPaths.eligibilityOverride.index.pattern, eligibilityOverrideController.index())
+  router.post(uiPaths.eligibilityOverride.index.pattern, eligibilityOverrideController.submit())
 
   proposedAddressesRoutes(router, proposedAddressesController)
   currentAddressRoutes(router, currentAddressController)

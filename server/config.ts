@@ -110,6 +110,19 @@ export default {
       apiKey: get('OS_DATAHUB_API_KEY', 'os-datahub-api-key', requiredInProduction),
     },
   },
+  uis: {
+    cas1Url: get('CAS1_URL', 'https://approved-premises-dev.hmpps.service.justice.gov.uk/', requiredInProduction),
+    cas2Url: get(
+      'CAS2_URL',
+      'https://community-accommodation-tier-2-dev.hmpps.service.justice.gov.uk/',
+      requiredInProduction,
+    ),
+    cas3Url: get(
+      'CAS3_URL',
+      'https://transitional-accommodation-dev.hmpps.service.justice.gov.uk/',
+      requiredInProduction,
+    ),
+  },
   sqs: {
     audit: auditConfig(),
   },

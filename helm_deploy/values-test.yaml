@@ -29,6 +29,9 @@ generic-service:
     DELIUS_URL: "https://ndelius.test.probation.service.justice.gov.uk"
     SAS_ALLOWED_ROLES: "ROLE_SINGLE_ACCOMMODATION_SERVICE_PROBATION_PRACTITIONER"
     LOG_LEVEL: "debug"
+    CAS1_URL: 'https://approved-premises-test.hmpps.service.justice.gov.uk/'
+    CAS2_URL: 'https://community-accommodation-tier-2-test.hmpps.service.justice.gov.uk/'
+    CAS3_URL: 'https://transitional-accommodation-test.hmpps.service.justice.gov.uk/'
     MAINTENANCE_MODE: "false"
     HIDE_MANUAL_ADDRESS_ENTRY: "true"
     CAS2_ENABLED: "false"

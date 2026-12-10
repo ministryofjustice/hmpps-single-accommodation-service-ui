@@ -102,6 +102,57 @@ The service will be available at http://localhost:3000. You can login with the f
 
 Commit hooks have been set up to run linters, typecheck and unit tests on commit. You can also run these manually.
 
+### Check for rebase conflicts
+
+To try an opt-in conflict check, run:
+
+```shell
+sh script/check-rebase
+```
+
+It fetches `origin/main` and attempts a rebase of the current commit in a
+temporary worktree, without preserving merge commits or running Git hooks. It
+reports conflicts without changing your branch or working tree; a successful
+check does **not** rebase your branch. Exit codes are 0 for success, 1 for
+conflicts and 2 for a check failure. Fetching updates local remote tracking
+information and requires network access. The result is a snapshot: main or
+your branch can change after the check.
+
+To experiment with running it after each commit without making the commit wait,
+add the following to your **local** post-commit hook (`git rev-parse --git-path
+hooks/post-commit`). Preserve any existing hook contents. If you have configured
+`core.hooksPath`, use its `post-commit` file instead. Ensure the hook has a
+`#!/bin/sh` first line and is executable.
+
+```shell
+commit=$(git rev-parse HEAD)
+log="$(git rev-parse --git-path "rebase-check-$commit.log")"
+(
+  if sh "$(git rev-parse --show-toplevel)/script/check-rebase" "$commit" >"$log" 2>&1; then
+    exit 0
+  else
+    result=$?
+  fi
+  if [ "$result" -eq 1 ]; then
+    message="Rebase conflicts found. See $log"
+  else
+    message="Rebase check could not complete. See $log"
+  fi
+  if command -v osascript >/dev/null 2>&1; then
+    osascript -e 'on run argv' \
+      -e 'display notification (item 1 of argv) with title "Git rebase check"' \
+      -e 'end run' "$message" >>"$log" 2>&1 ||
+      echo "Could not display notification." >>"$log"
+  fi
+) </dev/null >/dev/null 2>&1 &
+echo "Rebase check running in background; see $log"
+```
+
+On macOS this also attempts a notification for conflicts or check failures;
+notifications may need to be enabled. Elsewhere, read the log for the result.
+Each commit gets its own log in the Git directory. Remove the added hook lines
+to stop running checks. This draft does not install or modify hooks automatically.
+
 ### Generate the eligibility graph card preview
 
 The API's eligibility graph previews cards using HTML generated from this UI's

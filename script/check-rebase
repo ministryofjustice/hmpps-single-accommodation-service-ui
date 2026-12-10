@@ -1,0 +1,73 @@
+#!/bin/sh
+
+# Check a snapshot of a commit in a disposable worktree, never the active worktree.
+set -u
+
+# Git exports these when invoking hooks; they must not leak into the worktree.
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_PREFIX GIT_COMMON_DIR
+unset GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES
+export GIT_TERMINAL_PROMPT=0
+export SSH_ASKPASS_REQUIRE=never
+
+head=$(git rev-parse --verify "${1:-HEAD}^{commit}") || exit 2
+short_head=$(git rev-parse --short "$head") || exit 2
+echo "Checking commit $short_head against origin/main"
+
+if ! git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main; then
+  echo "Rebase check failed: could not fetch origin/main." >&2
+  exit 2
+fi
+
+main=$(git rev-parse --verify 'refs/remotes/origin/main^{commit}') || exit 2
+if git merge-base --is-ancestor "$main" "$head"; then
+  echo "Commit $short_head is already up to date with origin/main."
+  exit 0
+fi
+if ! base=$(git merge-base "$head" "$main"); then
+  echo "Rebase check failed: no common ancestor with origin/main." >&2
+  exit 2
+fi
+
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/sas-rebase-check.XXXXXXXX") || exit 2
+worktree="$tmp/worktree"
+log="$tmp/rebase.log"
+cleanup() {
+  if [ -d "$worktree" ]; then
+    git worktree remove --force "$worktree" >&2 || {
+      echo "Could not remove temporary worktree: $worktree" >&2
+      return 1
+    }
+  fi
+  rm -f "$log"
+  rmdir "$tmp"
+}
+trap cleanup EXIT
+
+if ! git -c core.hooksPath=/dev/null worktree add --quiet --detach "$worktree" "$head"; then
+  echo "Rebase check failed: could not create temporary worktree." >&2
+  exit 2
+fi
+
+if git -C "$worktree" -c core.hooksPath=/dev/null -c commit.gpgSign=false \
+  -c rebase.autoStash=false -c rebase.updateRefs=false \
+  rebase --no-rebase-merges --no-fork-point --onto "$main" "$base" >"$log" 2>&1; then
+  echo "Commit $short_head can be rebased onto origin/main without conflicts."
+  echo "This was only a check; your branch has not been rebased."
+  exit 0
+fi
+
+if ! conflicts=$(git -C "$worktree" diff --name-only --diff-filter=U); then
+  echo "Rebase check failed: could not inspect conflicts." >&2
+  cat "$log" >&2
+  exit 2
+fi
+if [ -n "$conflicts" ]; then
+  echo "Rebase conflicts for commit $short_head against origin/main:" >&2
+  printf '%s\n' "$conflicts" >&2
+  echo "Your branch and working tree have not been changed." >&2
+  exit 1
+fi
+
+echo "Rebase check failed for commit $short_head:" >&2
+cat "$log" >&2
+exit 2

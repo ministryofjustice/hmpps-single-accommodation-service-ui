@@ -5,7 +5,7 @@ import { ErrorResponse } from '@sas/api'
 import AuditService, { Page } from '../services/auditService'
 import uiPaths from '../paths/ui'
 import { queryToFilters, setupCaseList } from '../utils/cases'
-import { addErrorToFlash, addUserInputToFlash, fetchErrorsAndUserInput, validateCrn } from '../utils/validation'
+import { addErrorToFlash, fetchErrorsAndUserInput, validateCrn } from '../utils/validation'
 import CustomListService from '../services/customListService'
 import { setActiveCaseListTab, setCaseListFilters } from '../utils/navigation'
 
@@ -24,8 +24,7 @@ export default class CustomListController {
     return async (req: IndexRequest, res: Response) => {
       const { token, username } = res.locals.user
       const eventDetails = { who: username, correlationId: req.id }
-      const { userInput } = fetchErrorsAndUserInput(req)
-      const crnList = userInput?.crnList ?? (await this.customListService.getCustomListCrns(token)).data
+      const { data: crnList } = await this.customListService.getCustomListCrns(token)
       setCaseListFilters(req) // todo test this?
       if (crnList.length === 0) {
         await this.auditService.logPageView(Page.CUSTOM_LIST_INDEX, eventDetails)
@@ -34,8 +33,6 @@ export default class CustomListController {
         })
       }
 
-      req.body = { crnList }
-      addUserInputToFlash(req)
       const { data: cases } = await this.customListService.getCustomListCases(token, {
         peopleType: 'NFA_RISK',
         ...req.query,
@@ -58,7 +55,9 @@ export default class CustomListController {
         correlationId: req.id,
       })
       const { errors, errorSummary, userInput } = fetchErrorsAndUserInput(req)
-      const crnList = userInput?.crnList ?? (await this.customListService.getCustomListCrns(token)).data
+      const crnList =
+        (errorSummary.length > 0 ? userInput?.crnList : undefined) ??
+        (await this.customListService.getCustomListCrns(token)).data
       return res.render('pages/customList/addCrns', {
         crnList: Array.isArray(crnList) ? crnList.join('\n') : crnList,
         backLinkHref: uiPaths.customList.index.pattern,
@@ -80,8 +79,6 @@ export default class CustomListController {
       const crnTotal = crnList.length
       try {
         if (this.isValidSubmission(req, crnList)) {
-          req.body = { crnList }
-          addUserInputToFlash(req)
           await this.customListService.addCustomList(token, crnList)
           return res.redirect(`${uiPaths.customList.confirmation.pattern}?t=${crnTotal}`)
         }

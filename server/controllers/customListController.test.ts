@@ -34,6 +34,12 @@ describe('customListController', () => {
     request.query = {}
   })
 
+  afterEach(() => {
+    if (jest.isMockFunction(validationUtils.fetchErrorsAndUserInput)) {
+      jest.mocked(validationUtils.fetchErrorsAndUserInput).mockRestore()
+    }
+  })
+
   describe('setActiveCaseListUrl', () => {
     it('sets the active tab to the custom list and continues to the next handler', () => {
       const nextHandler = jest.fn()
@@ -103,18 +109,20 @@ describe('customListController', () => {
       })
     })
 
-    it('stores the current custom list in flash when a list already exists', async () => {
-      const cases = [caseFactory.build({ crn: 'CRN1' }), caseFactory.build({ crn: 'CRN2' })]
+    it('uses the saved list even when stale user input is present', async () => {
       customListService.getCustomListCrns.mockResolvedValue(
-        apiResponseFactory.buildResponse<ApiResponseDtoListString>(cases.map(c => c.crn)),
+        apiResponseFactory.buildResponse<ApiResponseDtoListString>([]),
       )
-      customListService.getCustomListCases.mockResolvedValue(apiResponseFactory.caseList(cases))
-      const addUserInputToFlash = jest.spyOn(validationUtils, 'addUserInputToFlash')
+      jest.spyOn(validationUtils, 'fetchErrorsAndUserInput').mockReturnValue({
+        errors: {},
+        errorSummary: [],
+        userInput: { crnList: ['A123456', 'A123456'] },
+      })
 
       await customListController.index()(request, response, next)
 
-      expect(request.body).toEqual({ crnList: ['CRN1', 'CRN2'] })
-      expect(addUserInputToFlash).toHaveBeenCalledWith(request)
+      expect(customListService.getCustomListCrns).toHaveBeenCalledWith(TEST_TOKEN)
+      expect(response.render).toHaveBeenCalledWith('pages/customList/index', expect.anything())
     })
 
     it('stores the case list filters from the query when a list already exists', async () => {
@@ -169,10 +177,10 @@ describe('customListController', () => {
       })
     })
 
-    it('renders a flashed CRN array on separate lines', async () => {
+    it('renders a flashed CRN array on separate lines after an error', async () => {
       jest.spyOn(validationUtils, 'fetchErrorsAndUserInput').mockReturnValue({
-        errors: null,
-        errorSummary: [],
+        errors: { crnList: { text: 'Error' } },
+        errorSummary: [{ text: 'Error', href: '#crnList' }],
         userInput: { crnList: ['CRN1', 'CRN2'] },
       })
 
@@ -185,16 +193,12 @@ describe('customListController', () => {
       expect(customListService.getCustomListCrns).not.toHaveBeenCalled()
     })
 
-    it('prefers flashed user input over the stored custom list', async () => {
-      customListService.getCustomListCrns.mockResolvedValue(
-        apiResponseFactory.buildResponse<ApiResponseDtoListString>([['CRN1', 'CRN2'].join(',')]),
-      )
-      customListService.getCustomListCases.mockResolvedValue(
-        apiResponseFactory.caseList([caseFactory.build({ crn: 'CRN1' }), caseFactory.build({ crn: 'CRN2' })]),
-      )
+    it('preserves the entered text after a failed submission', async () => {
+      const errors = { crnList: { text: 'Error' } }
+      const errorSummary = [{ text: 'Error', href: '#crnList' }]
       jest.spyOn(validationUtils, 'fetchErrorsAndUserInput').mockReturnValue({
-        errors: null,
-        errorSummary: [],
+        errors,
+        errorSummary,
         userInput: { crnList: 'CRN3, CRN4' },
       })
 
@@ -203,9 +207,29 @@ describe('customListController', () => {
       expect(response.render).toHaveBeenCalledWith('pages/customList/addCrns', {
         crnList: 'CRN3, CRN4',
         backLinkHref: uiPaths.customList.index.pattern,
-        errorSummary: [],
-        errors: null,
+        errorSummary,
+        errors,
       })
+      expect(customListService.getCustomListCrns).not.toHaveBeenCalled()
+    })
+
+    it('ignores stale input when opening the change screen without an error', async () => {
+      customListService.getCustomListCrns.mockResolvedValue(
+        apiResponseFactory.buildResponse<ApiResponseDtoListString>(['A123456']),
+      )
+      jest.spyOn(validationUtils, 'fetchErrorsAndUserInput').mockReturnValue({
+        errors: {},
+        errorSummary: [],
+        userInput: { crnList: ['A123456', 'A123456'] },
+      })
+
+      await customListController.addCrns()(request, response, next)
+
+      expect(customListService.getCustomListCrns).toHaveBeenCalledWith(TEST_TOKEN)
+      expect(response.render).toHaveBeenCalledWith(
+        'pages/customList/addCrns',
+        expect.objectContaining({ crnList: 'A123456' }),
+      )
     })
   })
   describe('submitCrnList', () => {
@@ -217,7 +241,8 @@ describe('customListController', () => {
       await customListController.submitCrnList()(request, response, next)
 
       expect(customListService.addCustomList).toHaveBeenCalledWith(TEST_TOKEN, crnList.split(','))
-      expect(request.body).toEqual({ crnList: crnList.split(',') })
+      expect(request.body).toEqual({ crnList })
+      expect(request.flash).not.toHaveBeenCalledWith('userInput', expect.anything())
       expect(response.redirect).toHaveBeenCalledWith(`${uiPaths.customList.confirmation.pattern}?t=${crnTotal}`)
     })
 
@@ -272,6 +297,8 @@ describe('customListController', () => {
 
       expect(response.redirect).toHaveBeenCalledWith(uiPaths.customList.addCrns.pattern)
       expect(errorResponse).toHaveBeenCalledWith(request, 'crnList', 'Server error')
+      expect(request.body).toEqual({ crnList })
+      expect(request.flash).toHaveBeenCalledWith('userInput', JSON.stringify({ crnList }))
     })
   })
   describe('formatErrorMessage', () => {

@@ -45,6 +45,7 @@ test.describe('custom list', () => {
 
     // THEN the API should be called with the correct CRNs
     await createListPage.checkUpdateListApiCalled(['X123456', 'X654321'])
+    await customListApi.stubGetCustomListCrns(['X123456', 'X654321'])
     await customListApi.stubGetCustomListCases(cases, { peopleType: 'NFA_RISK' })
     // AND I should see the confirmation panel
     await createListPage.shouldShowPanel('CRNs added', '2 CRNs added')
@@ -216,5 +217,18 @@ test.describe('custom list', () => {
     await showCaseListPage.shouldShowLink('Change list', '/custom-list/add-crns')
     // AND I should see the list of cases
     await showCaseListPage.shouldShowCases(newCases, undefined, true)
+
+    // When I submit duplicate CRNs that the API saves once
+    await showCaseListPage.clickLink('Change list')
+    await addCrnsPage.completeInputByLabel('Add CRNs', 'X123456\nX123456')
+    await addCrnsPage.clickButton('Submit')
+    await addCrnsPage.checkUpdateListApiCalled(['X123456', 'X123456'])
+    await customListApi.stubGetCustomListCrns(['X123456'])
+    await customListApi.stubGetCustomListCases([newCases[0]], { peopleType: 'NFA_RISK' })
+
+    // Then reopening the change screen shows only the saved CRN
+    await addCrnsPage.clickButton('View list')
+    await showCaseListPage.clickLink('Change list')
+    await addCrnsPage.verifyTextInput('Add CRNs', 'X123456')
   })
 })

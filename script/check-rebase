@@ -51,8 +51,10 @@ fi
 if git -C "$worktree" -c core.hooksPath=/dev/null -c commit.gpgSign=false \
   -c rebase.autoStash=false -c rebase.updateRefs=false \
   rebase --no-rebase-merges --no-fork-point --onto "$main" "$base" >"$log" 2>&1; then
+  printf '\n%s\n' '========== REBASE CHECK PASSED =========='
   echo "Commit $short_head can be rebased onto origin/main without conflicts."
   echo "This was only a check; your branch has not been rebased."
+  printf '%s\n\n' '========================================='
   exit 0
 fi
 

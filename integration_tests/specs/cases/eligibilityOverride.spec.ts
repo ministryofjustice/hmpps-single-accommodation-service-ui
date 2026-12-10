@@ -52,18 +52,26 @@ test.describe('Applying outside standard eligibility criteria', () => {
   ]) {
     test(`redirects to the configured URL for ${label}`, async ({ page }) => {
       await openOverridePage(page)
-      const radio = page.getByRole('radio', { name: label, exact: true })
-      await radio.check()
-      const response = await page.request.post(overridePath, {
-        form: {
-          _csrf: await page.locator('input[name="_csrf"]').inputValue(),
-          casReferral: await radio.inputValue(),
-        },
-        maxRedirects: 0,
-      })
+      const redirects: { status: number; location: string }[] = []
+      await page.route(`**${overridePath}`, async route => {
+        if (route.request().method() !== 'POST') {
+          await route.continue()
+          return
+        }
 
-      expect(response.status()).toBe(303)
-      expect(response.headers().location).toBe(url)
+        const response = await route.fetch({ maxRedirects: 0 })
+        redirects.push({ status: response.status(), location: response.headers().location })
+        await route.fulfill({
+          status: 200,
+          contentType: 'text/html',
+          body: '<h1>Submission received</h1>',
+        })
+      })
+      await page.getByRole('radio', { name: label, exact: true }).check()
+      await page.getByRole('button', { name: 'Continue' }).click()
+
+      await expect(page.getByRole('heading', { name: 'Submission received' })).toBeVisible()
+      expect(redirects).toEqual([{ status: 303, location: url }])
     })
   }
 })

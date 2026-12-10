@@ -1,13 +1,15 @@
 import { NextFunction, Request, Response } from 'express'
 import { mock } from 'jest-mock-extended'
 import EligibilityOverrideController from './eligibilityOverrideController'
+import AuditService, { Page } from '../services/auditService'
 import config from '../config'
 import * as validation from '../utils/validation'
 
 describe('EligibilityOverrideController', () => {
-  const controller = new EligibilityOverrideController()
+  const auditService = mock<AuditService>()
+  const controller = new EligibilityOverrideController(auditService)
   const next = mock<NextFunction>()
-  const response = mock<Response>()
+  const response = mock<Response>({ locals: { user: { username: 'user1', token: 'token-1' } } })
 
   beforeEach(() => {
     jest.clearAllMocks()
@@ -18,10 +20,18 @@ describe('EligibilityOverrideController', () => {
   })
 
   it('renders the initial page without errors', async () => {
-    const request = mock<Request>({ params: { crn: 'X123456' }, flash: jest.fn().mockReturnValue([]) })
+    const request = mock<Request>({
+      id: 'request-id',
+      params: { crn: 'X123456' },
+      flash: jest.fn().mockReturnValue([]),
+    })
 
     await controller.index()(request, response, next)
 
+    expect(auditService.logPageView).toHaveBeenCalledWith(Page.ELIGIBILITY_OVERRIDE, {
+      who: 'user1',
+      correlationId: 'request-id',
+    })
     expect(response.render).toHaveBeenCalledWith('pages/eligibilityOverride', {
       crn: 'X123456',
       errors: {},

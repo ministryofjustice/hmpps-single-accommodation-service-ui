@@ -46,7 +46,7 @@ export const controllers = (services: Services) => ({
     services.casesService,
   ),
   customListController: new CustomListController(services.auditService, services.customListService),
-  eligibilityOverrideController: new EligibilityOverrideController(),
+  eligibilityOverrideController: new EligibilityOverrideController(services.auditService),
   staticController: new StaticController(),
 })
 

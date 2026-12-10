@@ -87,7 +87,7 @@ export default class CasesController {
   search(): RequestHandler {
     return async (req: IndexRequest, res: Response) => {
       setActiveCaseListTab(req, res, 'search')
-      const searchTerm = req.query.searchTerm ?? req.session.searchTerm
+      const searchTerm = (req.query.searchTerm ?? req.session.searchTerm)?.trim()
       delete req.session.searchTerm
       let caseData: CaseDto | null = null
 

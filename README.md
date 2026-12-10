@@ -118,8 +118,8 @@ conflicts and 2 for a check failure. Fetching updates local remote tracking
 information and requires network access. The result is a snapshot: main or
 your branch can change after the check.
 
-To check after each commit and automatically rebase the current branch when
-the trial succeeds, install the opt-in post-commit hook:
+To check after each commit and offer to rebase the current branch when the
+trial succeeds, install the opt-in post-commit hook:
 
 ```shell
 ln -s "$(git rev-parse --show-toplevel)/script/post-commit" "$(git rev-parse --git-path hooks/post-commit)"
@@ -129,7 +129,9 @@ Run this from the repository root. This is separate from the existing pre-commit
 hooks. The command won't overwrite an existing post-commit hook; if you have
 one, integrate the script with it instead. Git hooks are local to your clone.
 
-The commit waits for the fetch, trial and rebase to finish. The hook skips
+The commit waits for the fetch, trial and, if you confirm, rebase to finish.
+The prompt defaults to no; if there is no interactive terminal, the hook
+skips the rebase. The hook skips
 `main`, detached HEADs, dirty working trees (including untracked files), ongoing
 Git operations and branches with merge commits to replay. It uses the fetched
 `origin/main` snapshot and never rebases local `main` or another branch. If the

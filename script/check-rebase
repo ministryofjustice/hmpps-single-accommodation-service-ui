@@ -98,8 +98,28 @@ if git -C "$worktree" -c core.hooksPath=/dev/null -c commit.gpgSign=false \
   -c rebase.autoStash=false -c rebase.updateRefs=false -c rerere.enabled=false \
   rebase --no-rebase-merges --no-fork-point --onto "$main" "$base" >"$log" 2>&1; then
   if [ "$apply" = true ]; then
+    printf '\n%s\n' '========== REBASE CHECK PASSED =========='
+    echo "Commit $short_head can be rebased onto origin/main without conflicts."
+    printf '%s\n\n' '========================================='
+    if [ ! -t 2 ] || ! (exec 3<>/dev/tty) 2>/dev/null; then
+      echo "Automatic rebase skipped: no interactive terminal available."
+      exit 0
+    fi
+    printf 'Rebase the current branch onto origin/main now? [y/N] ' >&2
+    if ! IFS= read -r answer </dev/tty; then
+      echo >&2
+      echo "Automatic rebase skipped: no answer received."
+      exit 0
+    fi
+    case "$answer" in
+      y|Y|yes|YES|Yes) ;;
+      *)
+        echo "Automatic rebase skipped; your branch has not been rebased."
+        exit 0
+        ;;
+    esac
     if [ "$(git symbolic-ref --quiet HEAD)" != "$branch" ] || [ "$(git rev-parse HEAD)" != "$head" ]; then
-      echo "Automatic rebase skipped: the current branch or commit changed during the check." >&2
+      echo "Automatic rebase skipped: the current branch or commit changed since the check began." >&2
       exit 2
     fi
     if ! status=$(git status --porcelain --untracked-files=normal); then
@@ -107,7 +127,7 @@ if git -C "$worktree" -c core.hooksPath=/dev/null -c commit.gpgSign=false \
       exit 2
     fi
     if [ -n "$status" ]; then
-      echo "Automatic rebase skipped: working tree or index changed during the check." >&2
+      echo "Automatic rebase skipped: working tree or index changed since the check began." >&2
       exit 2
     fi
     if git -c core.hooksPath=/dev/null -c rebase.autoStash=false \

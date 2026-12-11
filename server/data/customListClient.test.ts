@@ -69,6 +69,7 @@ describeClient('CustomListClient', provider => {
 
   it('should make a POST request to /case-list/custom/ using user token and body', async () => {
     const crnList = ['X123456', 'X654321']
+    const body = apiResponseFactory.buildResponse<ApiResponseDtoListString>(crnList)
     await provider.addInteraction({
       state: 'Custom list can be submitted for user',
       uponReceiving: 'a request to submit a custom list for a user',
@@ -82,11 +83,11 @@ describeClient('CustomListClient', provider => {
       },
       willRespondWith: {
         status: 201,
-        body: null,
+        body,
       },
     })
 
     const response = await customListClient.addCustomList('test-user-token', crnList)
-    expect(response).toEqual({})
+    expect(response).toEqual(body)
   })
 })

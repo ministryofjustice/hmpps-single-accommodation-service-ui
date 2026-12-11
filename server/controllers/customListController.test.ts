@@ -68,7 +68,7 @@ describe('customListController', () => {
     it('renders the custom list page when a list already exists', async () => {
       const cases = caseFactory.buildList(3)
       customListService.getCustomListCrns.mockResolvedValue(
-        apiResponseFactory.buildResponse<ApiResponseDtoListString>([cases.map(c => c.crn).join(',')]),
+        apiResponseFactory.buildResponse<ApiResponseDtoListString>(cases.map(c => c.crn)),
       )
       customListService.getCustomListCases.mockResolvedValue(apiResponseFactory.caseList(cases))
       request.query = {}
@@ -106,14 +106,14 @@ describe('customListController', () => {
     it('stores the current custom list in flash when a list already exists', async () => {
       const cases = [caseFactory.build({ crn: 'CRN1' }), caseFactory.build({ crn: 'CRN2' })]
       customListService.getCustomListCrns.mockResolvedValue(
-        apiResponseFactory.buildResponse<ApiResponseDtoListString>([cases.map(c => c.crn).join(',')]),
+        apiResponseFactory.buildResponse<ApiResponseDtoListString>(cases.map(c => c.crn)),
       )
       customListService.getCustomListCases.mockResolvedValue(apiResponseFactory.caseList(cases))
       const addUserInputToFlash = jest.spyOn(validationUtils, 'addUserInputToFlash')
 
       await customListController.index()(request, response, next)
 
-      expect(request.body).toEqual({ crnList: ['CRN1,CRN2'] })
+      expect(request.body).toEqual({ crnList: ['CRN1', 'CRN2'] })
       expect(addUserInputToFlash).toHaveBeenCalledWith(request)
     })
 
@@ -143,13 +143,13 @@ describe('customListController', () => {
     })
   })
   describe('addCrns', () => {
-    it.each([null, 'CRN1,CRN2'])('renders the add crns page when list is: %s', async crnList => {
-      const caseList = crnList ? [caseFactory.build({ crn: 'CRN1' }), caseFactory.build({ crn: 'CRN2' })] : []
-      const expectedCrnList = crnList || ''
+    it.each([
+      { crnList: [], expectedCrnList: '' },
+      { crnList: ['CRN1', 'CRN2'], expectedCrnList: 'CRN1\nCRN2' },
+    ])('renders api crns on separate lines', async ({ crnList, expectedCrnList }) => {
       customListService.getCustomListCrns.mockResolvedValue(
-        apiResponseFactory.buildResponse<ApiResponseDtoListString>([caseList.map(c => c.crn).join(',')]),
+        apiResponseFactory.buildResponse<ApiResponseDtoListString>(crnList),
       )
-      customListService.getCustomListCases.mockResolvedValue(apiResponseFactory.caseList(caseList))
       const expectedError = new Error('Error Message')
       const expectedErrorSummary = ['Error Summary']
       jest
@@ -169,6 +169,22 @@ describe('customListController', () => {
       })
     })
 
+    it('renders a flashed CRN array on separate lines', async () => {
+      jest.spyOn(validationUtils, 'fetchErrorsAndUserInput').mockReturnValue({
+        errors: null,
+        errorSummary: [],
+        userInput: { crnList: ['CRN1', 'CRN2'] },
+      })
+
+      await customListController.addCrns()(request, response, next)
+
+      expect(response.render).toHaveBeenCalledWith(
+        'pages/customList/addCrns',
+        expect.objectContaining({ crnList: 'CRN1\nCRN2' }),
+      )
+      expect(customListService.getCustomListCrns).not.toHaveBeenCalled()
+    })
+
     it('prefers flashed user input over the stored custom list', async () => {
       customListService.getCustomListCrns.mockResolvedValue(
         apiResponseFactory.buildResponse<ApiResponseDtoListString>([['CRN1', 'CRN2'].join(',')]),
@@ -179,13 +195,13 @@ describe('customListController', () => {
       jest.spyOn(validationUtils, 'fetchErrorsAndUserInput').mockReturnValue({
         errors: null,
         errorSummary: [],
-        userInput: { crnList: 'CRN3\nCRN4' },
+        userInput: { crnList: 'CRN3, CRN4' },
       })
 
       await customListController.addCrns()(request, response, next)
 
       expect(response.render).toHaveBeenCalledWith('pages/customList/addCrns', {
-        crnList: 'CRN3\nCRN4',
+        crnList: 'CRN3, CRN4',
         backLinkHref: uiPaths.customList.index.pattern,
         errorSummary: [],
         errors: null,

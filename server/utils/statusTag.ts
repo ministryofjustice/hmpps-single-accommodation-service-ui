@@ -40,7 +40,7 @@ export const serviceStatusTag = (status?: ServiceResultV2['serviceStatus']): Sta
     CAS2_PLACE_OFFERED: { text: 'Place offered', colour: 'yellow' },
     CAS2_OFFER_ACCEPTED: { text: 'Offer accepted', colour: 'yellow' },
     CAS2_CANCELLED: { text: 'Cancelled', colour: 'orange' },
-    CAS2_AWAITING_ARRIVAL: { text: 'Awaiting arrival', colour: 'green' },
+    CAS2_AWAITING_ARRIVAL: { text: 'Placement booked', colour: 'green' },
     CAS2_ARRIVED: { text: 'Arrived', colour: 'green' },
     CAS2_WITHDRAWN: { text: 'Withdrawn', colour: 'orange' },
     CAS2_NOT_ELIGIBLE: { text: 'Not eligible', colour: 'grey' },

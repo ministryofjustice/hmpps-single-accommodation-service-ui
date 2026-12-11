@@ -76,11 +76,10 @@ export default class CustomListController {
             .map((crn: string) => crn.trim())
             .filter(Boolean)
         : []
-      const crnTotal = crnList.length
       try {
         if (this.isValidSubmission(req, crnList)) {
-          await this.customListService.addCustomList(token, crnList)
-          return res.redirect(`${uiPaths.customList.confirmation.pattern}?t=${crnTotal}`)
+          const { data: savedCrns } = await this.customListService.addCustomList(token, crnList)
+          return res.redirect(`${uiPaths.customList.confirmation.pattern}?t=${savedCrns.length}`)
         }
       } catch (error) {
         const errorMessage = this.formatErrorMessage(error)

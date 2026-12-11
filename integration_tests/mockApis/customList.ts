@@ -33,14 +33,16 @@ export default {
       },
     }),
 
-  stubSubmitCustomList: (): SuperAgentRequest =>
+  stubSubmitCustomList: (crns: string[]): SuperAgentRequest =>
     stubFor({
       request: {
         method: 'POST',
         urlPattern: apiPaths.customList.updateList({}),
       },
       response: {
-        status: 200,
+        status: 201,
+        headers: { 'Content-Type': 'application/json;charset=UTF-8' },
+        jsonBody: apiResponseFactory.buildResponse(crns),
       },
     }),
   stubDomainErrorCustomList: (crnList: string): SuperAgentRequest =>

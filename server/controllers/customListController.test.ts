@@ -234,16 +234,20 @@ describe('customListController', () => {
   })
   describe('submitCrnList', () => {
     it.each([
-      ['A123456,B123456', 2],
-      ['C123456', 1],
-    ])('renders the confirmation page on successful submission: %s', async (crnList, crnTotal) => {
+      ['A123456,B123456', ['A123456', 'B123456']],
+      ['C123456', ['C123456']],
+      ['A123456,A123456', ['A123456']],
+    ])('uses the saved CRN count after submitting %s', async (crnList, savedCrns) => {
       request.body = { crnList }
+      customListService.addCustomList.mockResolvedValue(
+        apiResponseFactory.buildResponse<ApiResponseDtoListString>(savedCrns),
+      )
       await customListController.submitCrnList()(request, response, next)
 
       expect(customListService.addCustomList).toHaveBeenCalledWith(TEST_TOKEN, crnList.split(','))
       expect(request.body).toEqual({ crnList })
       expect(request.flash).not.toHaveBeenCalledWith('userInput', expect.anything())
-      expect(response.redirect).toHaveBeenCalledWith(`${uiPaths.customList.confirmation.pattern}?t=${crnTotal}`)
+      expect(response.redirect).toHaveBeenCalledWith(`${uiPaths.customList.confirmation.pattern}?t=${savedCrns.length}`)
     })
 
     it.each([
@@ -252,6 +256,9 @@ describe('customListController', () => {
       ',,,A123456,\nB123456 ,\n, C123456\n\nD123456',
     ])('normalises CRNs separated by spaces, commas and line breaks', async crnList => {
       request.body = { crnList }
+      customListService.addCustomList.mockResolvedValue(
+        apiResponseFactory.buildResponse<ApiResponseDtoListString>(['A123456', 'B123456', 'C123456', 'D123456']),
+      )
 
       await customListController.submitCrnList()(request, response, next)
 

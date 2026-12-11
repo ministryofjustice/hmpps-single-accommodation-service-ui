@@ -37,11 +37,12 @@ describe('CustomListService', () => {
   })
   it('should call addCustomList on the api client and return the result', async () => {
     const crnList = ['X123456', 'X654321']
-    customListClient.addCustomList.mockReturnValue(Promise.resolve(null))
+    const response = apiResponseFactory.buildResponse<ApiResponseDtoListString>(crnList)
+    customListClient.addCustomList.mockResolvedValue(response)
 
     const result = await customListService.addCustomList(token, crnList)
 
     expect(customListClient.addCustomList).toHaveBeenCalledWith(token, crnList)
-    expect(result).toEqual(null)
+    expect(result).toEqual(response)
   })
 })

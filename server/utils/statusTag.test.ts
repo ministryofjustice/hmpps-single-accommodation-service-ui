@@ -110,7 +110,7 @@ describe('status tags', () => {
       { statuses: ['CAS2_PLACE_OFFERED'], tag: { text: 'Place offered', colour: 'yellow' } },
       { statuses: ['CAS2_OFFER_ACCEPTED'], tag: { text: 'Offer accepted', colour: 'yellow' } },
       { statuses: ['CAS2_CANCELLED'], tag: { text: 'Cancelled', colour: 'orange' } },
-      { statuses: ['CAS2_AWAITING_ARRIVAL'], tag: { text: 'Awaiting arrival', colour: 'green' } },
+      { statuses: ['CAS2_AWAITING_ARRIVAL'], tag: { text: 'Placement booked', colour: 'green' } },
       {
         statuses: ['CAS2_OFFER_DECLINED_OR_WITHDRAWN'],
         tag: { text: 'Offer declined or withdrawn', colour: 'orange' },

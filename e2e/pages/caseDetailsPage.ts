@@ -154,7 +154,7 @@ export default class CaseDetailsPage {
 
   async expectCas2Redirect() {
     const cas2Page = await this.expectCas2Popup(/\/new-cohorts\/applications\/people\/find-by-crn(\?.*)?$/)
-    await expect(cas2Page.getByRole('heading', { name: /^Confirm .+'s details$/ })).toBeVisible()
+    await expect(cas2Page.getByRole('heading', { name: /^Confirm .+'s details for CAS2 application$/ })).toBeVisible()
   }
 
   async expectCas2Application() {

@@ -50,7 +50,7 @@ const statuses: CasCard[] = [
     actionLink: 'application',
   },
   {
-    crn: 'Y085882',
+    crn: 'Y107520',
     status: 'Placement request withdrawn',
     placementRequestSubmittedInfo: true,
     declineReason: 'The request was a duplicate',

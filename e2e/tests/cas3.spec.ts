@@ -23,18 +23,10 @@ const statuses: CasCard[] = [
     actionLink: 'referral',
   },
   {
-    crn: 'Y078048',
+    crn: 'Y107592',
     status: 'Submitted',
     submissionInfo: true,
     action: 'View referral',
-    actionLink: 'referral',
-  },
-  {
-    crn: 'Y087153',
-    status: 'Rejected',
-    declineReason: 'CAS2 alternative accommodation provided',
-    submissionInfo: true,
-    action: 'Start new referral',
     actionLink: 'referral',
   },
   {
@@ -48,13 +40,6 @@ const statuses: CasCard[] = [
     crn: 'Y087339',
     status: 'Booking confirmed',
     bookingInfo: true,
-    action: 'View referral',
-    actionLink: 'referral',
-  },
-  {
-    crn: 'Y087174',
-    status: 'Booking cancelled',
-    cancellationReason: 'Other alternative accommodation provided (e.g. friends or family)',
     action: 'View referral',
     actionLink: 'referral',
   },

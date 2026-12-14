@@ -12,7 +12,7 @@ export default class CustomListClient extends RestClient {
   }
 
   addCustomList(token: string, crnList: string[]) {
-    return this.post<void>(
+    return this.post<ApiResponseDtoListString>(
       { path: apiPaths.customList.updateList({}), data: crnList, timeout: config.timeoutOverrides.sasCasesApi },
       asUser(token),
     )

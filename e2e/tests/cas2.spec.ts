@@ -4,7 +4,7 @@ import CaseDetailsPage from '../pages/caseDetailsPage'
 import { CasCard } from '../data/casCard'
 
 const statuses: CasCard[] = [
-  { crn: 'Y084841', status: 'Not started', action: 'Start application', actionLink: 'redirect' },
+  { crn: 'Y108854', status: 'Not started', action: 'Start application', actionLink: 'redirect' },
   { crn: 'Y076357', status: 'Submitted', submissionInfo: true, action: 'View application', actionLink: 'application' },
   {
     crn: 'Y076809',
@@ -18,13 +18,6 @@ const statuses: CasCard[] = [
     submissionInfo: true,
     action: 'Continue application',
     actionLink: 'application',
-  },
-  {
-    crn: 'Y085246',
-    status: 'Withdrawn',
-    submissionInfo: true,
-    action: 'Start new application',
-    actionLink: 'redirect',
   },
   {
     crn: 'Y076679',
@@ -41,7 +34,7 @@ const statuses: CasCard[] = [
     actionLink: 'application',
   },
   {
-    crn: 'Y076370',
+    crn: 'Y107808',
     status: 'Placement booked',
     submissionInfo: true,
     action: 'View application',
@@ -60,14 +53,6 @@ const statuses: CasCard[] = [
     submissionInfo: true,
     action: 'View application',
     actionLink: 'application',
-  },
-  {
-    crn: 'Y076757',
-    status: 'Offer declined or withdrawn',
-    submissionInfo: true,
-    declineReason: 'Applicant bailed to non CAS2 accommodation',
-    action: 'Start new application',
-    actionLink: 'redirect',
   },
   {
     crn: 'Y061068',

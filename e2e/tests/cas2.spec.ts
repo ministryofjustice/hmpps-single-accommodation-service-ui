@@ -42,7 +42,7 @@ const statuses: CasCard[] = [
   },
   {
     crn: 'Y076370',
-    status: 'Awaiting arrival',
+    status: 'Placement booked',
     submissionInfo: true,
     action: 'View application',
     actionLink: 'application',

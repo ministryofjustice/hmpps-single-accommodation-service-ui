@@ -1474,7 +1474,7 @@ exports[`eligibilityStatusCard for cas2 renders a AWAITING_ARRIVAL status card 1
   ],
   "status": {
     "colour": "green",
-    "text": "Awaiting arrival",
+    "text": "Placement booked",
   },
 }
 `;

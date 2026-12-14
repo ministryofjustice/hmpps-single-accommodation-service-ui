@@ -3,7 +3,7 @@
 /* tslint:disable */
 
 export type PpcCommand = {
-  supervisionRequired: boolean
-  controlMeasuresSuitable: boolean
-  practicalSupportSufficient: boolean
+  isImminentRisk: boolean
+  otherMeasuresReduceRisk?: boolean | null
+  enhancedSupervisionNeeded?: boolean | null
 }

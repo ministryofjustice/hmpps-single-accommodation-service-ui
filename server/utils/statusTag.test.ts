@@ -8,8 +8,12 @@ describe('status tags', () => {
     const testCases: { statuses: ServiceResultV2['serviceStatus'][]; tag: StatusTag }[] = [
       { statuses: ['PPC_NOT_STARTED'], tag: { text: 'PPC not started', colour: 'orange' } },
       {
-        statuses: ['PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED'],
-        tag: { text: 'PPC completed (public protection required)', colour: 'green' },
+        statuses: ['PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED_OTHER_MEASURES'],
+        tag: { text: 'PPC completed (public protection required, other measures)', colour: 'green' },
+      },
+      {
+        statuses: ['PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED_ENHANCED_SUPERVISION'],
+        tag: { text: 'PPC completed (public protection required, enhanced supervision)', colour: 'green' },
       },
       {
         statuses: ['PPC_COMPLETED_PUBLIC_PROTECTION_NOT_REQUIRED'],

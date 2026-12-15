@@ -6,7 +6,14 @@ export const serviceStatusTag = (status?: ServiceResultV2['serviceStatus']): Sta
   ({
     PPC_NOT_STARTED: { text: 'PPC not started', colour: 'orange' },
     PPC_NOT_REQUIRED: { text: 'Not required', colour: 'grey' },
-    PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED: { text: 'PPC completed (public protection required)', colour: 'green' },
+    PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED_OTHER_MEASURES: {
+      text: 'PPC completed (public protection required, other measures)',
+      colour: 'green',
+    },
+    PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED_ENHANCED_SUPERVISION: {
+      text: 'PPC completed (public protection required, enhanced supervision)',
+      colour: 'green',
+    },
     PPC_COMPLETED_PUBLIC_PROTECTION_NOT_REQUIRED: {
       text: 'PPC completed (public protection not required)',
       colour: 'green',

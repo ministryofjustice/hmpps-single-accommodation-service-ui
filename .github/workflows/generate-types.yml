@@ -26,8 +26,8 @@ jobs:
           node-version-file: '.node-version'
           cache: 'npm'
 
-      - name: Set up npm 12
-        uses: ./.github/actions/setup-npm
+      - name: Install npm 12
+        run: npm install -g npm@12
 
 #      - name: SLSA
 #        uses: ministryofjustice/devsecops-actions/sca/slsa@4cd163be7859cd130800d6719d925318826038ea

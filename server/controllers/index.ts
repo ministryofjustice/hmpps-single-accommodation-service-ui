@@ -8,6 +8,7 @@ import ExternalReferralsController from './externalReferralsController'
 import CustomListController from './customListController'
 import ApplicationsController from './applicationsController'
 import EligibilityOverrideController from './eligibilityOverrideController'
+import PublicProtectionCheckController from './publicProtectionCheckController'
 
 export const controllers = (services: Services) => ({
   applicationsController: new ApplicationsController(services.auditService, services.casesService),
@@ -47,6 +48,12 @@ export const controllers = (services: Services) => ({
   ),
   customListController: new CustomListController(services.auditService, services.customListService),
   eligibilityOverrideController: new EligibilityOverrideController(services.auditService),
+  publicProtectionCheckController: new PublicProtectionCheckController(
+    services.auditService,
+    services.casesService,
+    services.publicProtectionCheckService,
+    services.eligibilityService,
+  ),
   staticController: new StaticController(),
 })
 

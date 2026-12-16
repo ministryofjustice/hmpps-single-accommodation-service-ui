@@ -1,6 +1,6 @@
-import { RadioItem, CheckboxItem, DividerItem } from '@sas/ui'
+import { RadioItem, CheckableItem, DividerItem } from '@sas/ui'
 
-type Item = RadioItem | CheckboxItem | DividerItem
+type Item = RadioItem | CheckableItem | DividerItem
 
 // eslint-disable-next-line import/prefer-default-export
 export const injectConditionals = (

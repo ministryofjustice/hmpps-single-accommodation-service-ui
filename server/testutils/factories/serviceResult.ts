@@ -40,9 +40,9 @@ const paStatuses: Array<ServiceResultV2['serviceStatus']> = ['PA_NOT_ELIGIBLE', 
 
 const ppcStatuses: Array<ServiceResultV2['serviceStatus']> = [
   'PPC_NOT_STARTED',
+  'PPC_COMPLETED_PUBLIC_PROTECTION_NOT_REQUIRED',
   'PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED_OTHER_MEASURES',
   'PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED_ENHANCED_SUPERVISION',
-  'PPC_COMPLETED_PUBLIC_PROTECTION_NOT_REQUIRED',
 ]
 
 const allFailureReasons: ServiceResultV2['failureReasons'] = [

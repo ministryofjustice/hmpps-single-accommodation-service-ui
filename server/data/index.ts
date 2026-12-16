@@ -16,6 +16,7 @@ import AccommodationClient from './accommodationClient'
 import UserClient from './userClient'
 import applicationInfoSupplier from '../applicationInfo'
 import CustomListClient from './customListClient'
+import PublicProtectionCheckClient from './publicProtectionCheckClient'
 
 const applicationInfo = applicationInfoSupplier()
 
@@ -42,6 +43,7 @@ export const dataAccess = () => {
     accommodationClient: new AccommodationClient(hmppsAuthClient),
     userClient: new UserClient(hmppsAuthClient),
     customListClient: new CustomListClient(hmppsAuthClient),
+    publicProtectionCheckClient: new PublicProtectionCheckClient(hmppsAuthClient),
   }
 }
 
@@ -61,4 +63,5 @@ export {
   OsDataHubClient,
   AccommodationClient,
   UserClient,
+  PublicProtectionCheckClient,
 }

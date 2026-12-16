@@ -6,18 +6,18 @@ import { serviceStatusTag } from './statusTag'
 describe('status tags', () => {
   describe('serviceStatusTag', () => {
     const testCases: { statuses: ServiceResultV2['serviceStatus'][]; tag: StatusTag }[] = [
-      { statuses: ['PPC_NOT_STARTED'], tag: { text: 'PPC not started', colour: 'orange' } },
-      {
-        statuses: ['PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED_OTHER_MEASURES'],
-        tag: { text: 'PPC completed (public protection required, other measures)', colour: 'green' },
-      },
+      { statuses: ['PPC_NOT_STARTED'], tag: { text: 'Not started', colour: 'orange' } },
       {
         statuses: ['PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED_ENHANCED_SUPERVISION'],
-        tag: { text: 'PPC completed (public protection required, enhanced supervision)', colour: 'green' },
+        tag: { text: 'Completed', colour: 'green' },
+      },
+      {
+        statuses: ['PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED_OTHER_MEASURES'],
+        tag: { text: 'Completed', colour: 'green' },
       },
       {
         statuses: ['PPC_COMPLETED_PUBLIC_PROTECTION_NOT_REQUIRED'],
-        tag: { text: 'PPC completed (public protection not required)', colour: 'green' },
+        tag: { text: 'Completed', colour: 'green' },
       },
       {
         statuses: [

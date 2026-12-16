@@ -12,6 +12,7 @@ import AccommodationService from './accommodationService'
 import UserService from './userService'
 import ExternalReferralsService from './externalReferralsService'
 import CustomListService from './customListService'
+import PublicProtectionCheckService from './publicProtectionCheckService'
 
 export const services = () => {
   const {
@@ -28,6 +29,7 @@ export const services = () => {
     accommodationClient,
     userClient,
     customListClient,
+    publicProtectionCheckClient,
   } = dataAccess()
 
   return {
@@ -44,6 +46,7 @@ export const services = () => {
     accommodationService: new AccommodationService(accommodationClient),
     userService: new UserService(userClient),
     customListService: new CustomListService(customListClient),
+    publicProtectionCheckService: new PublicProtectionCheckService(publicProtectionCheckClient),
   }
 }
 

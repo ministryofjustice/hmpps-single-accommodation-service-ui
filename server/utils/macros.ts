@@ -53,8 +53,8 @@ export const govukDetailsList = (summaryText: string, items: string[]) =>
 
 export const textBlock = (text?: string) => renderMacro('textBlock', text)
 
-export const bulletList = (summaryText: string, items: string[], ordered?: boolean) =>
-  renderMacro('bulletList', { summaryText, items, ordered: ordered ?? false })
+export const bulletList = (summaryText: string, items: string[], options?: { ordered?: boolean; classes?: string }) =>
+  renderMacro('bulletList', { summaryText, items, options })
 
 export const textField = (fieldName: string, label: string, context?: Record<string, unknown>) =>
   renderMacro('textField', { ...context, fieldName, label })

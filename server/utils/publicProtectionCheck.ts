@@ -6,6 +6,7 @@ import { summaryListRow } from './summaryListRow'
 import { checkableItems, radioItems, textContent } from './utils'
 import { serviceStatusTag } from './statusTag'
 import { displayName } from './cases'
+import { bulletList } from './macros'
 
 type PpcStatus = ServiceResultV2['serviceStatus']
 
@@ -85,27 +86,29 @@ export const publicProtectionQuestionPages = (
     pageTitle: 'Consider risk and placement needs',
     content:
       `<p class="govuk-body">Before starting any CAS referral, consider the risk this person poses and how these could be managed in a placement.</p>` +
-      '<p class="govuk-body">Your input should be based on:</p>' +
-      '<ul class="govuk-list govuk-list--bullet">' +
-      '<li>imminent risk to others and the public on release</li>' +
-      '<li>level of supervision and interventions needed</li>' +
-      '<li>how risks and needs can be managed in the community</li>' +
-      '</ul>' +
-      '<p class="govuk-body">Based on your answers, available CAS application routes will be shown.</p>',
+      `<p class="govuk-body">Your input should be based on:</p>${bulletList('', [
+        'imminent risk to others and the public on release',
+        'level of supervision and interventions needed',
+        'how risks and needs can be managed in the community',
+      ])}<p class="govuk-body">Based on your answers, available CAS application routes will be shown.</p>`,
     guidance: `<p class="govuk-body">CAS applications should only be made by the probation practitioner responsible for the case.</p>`,
   },
   'serious-risk': {
     pageTitle: 'Imminent risk of serious harm on release',
     content: '<p class="govuk-body">Some people pose an imminent risk of serious harm to others on release.</p>',
-    guidance:
-      '<p class="govuk-body">Contributing factors can include:</p>' +
-      '<ul class="govuk-list govuk-list--bullet govuk-list--spaced">' +
-      '<li>a history of serious offending</li>' +
-      '<li>patterns of targeting a specific person</li>' +
-      '<li>patterns of indiscriminate violence towards the public</li>' +
-      '<li>substance misuse, mental health needs or a chaotic lifestyle where these increase the risk of harm to others</li>' +
-      '<li>a likelihood of harmful behaviour shortly after release</li>' +
-      '</ul>',
+    guidance: `<p class="govuk-body">Contributing factors can include:</p>${bulletList(
+      '',
+      [
+        'a history of serious offending',
+        'patterns of targeting a specific person',
+        'patterns of indiscriminate violence towards the public',
+        'substance misuse, mental health needs or a chaotic lifestyle where these increase the risk of harm to others',
+        'a likelihood of harmful behaviour shortly after release',
+      ],
+      {
+        classes: 'govuk-list--spaced',
+      },
+    )}`,
     questions: [
       {
         type: 'radio',
@@ -123,24 +126,21 @@ export const publicProtectionQuestionPages = (
     pageTitle: 'Managing risk and needs',
     content: `<p class="govuk-body">Consider whether stable accommodation, along with appropriate controls and support, will be enough to manage ${personName}'s risks and needs on release.</p>`,
     guidance:
-      '<p>This can be things like:</p>' +
-      '<h2  class="govuk-heading-m">Control measures</h2>' +
-      '<ul class="govuk-list govuk-list--bullet">' +
-      '<li>external CCTV coverage and monitoring arrangements</li>' +
-      '<li>drug or alcohol testing as part of their licence agreement</li>' +
-      '<li>electronic monitoring or curfews</li>' +
-      '<li>licence conditions restricting behaviour, contact or movement</li>' +
-      '<li>regular probation oversight and multi-agency support</li>' +
-      '</ul>' +
-      '<h2 class="govuk-heading-m">Support</h2>' +
-      '<ul class="govuk-list govuk-list--bullet">' +
-      '<li>help accessing services and benefits</li>' +
-      '<li>planning for long-term accommodation</li>' +
-      '<li>practical resettlement support</li>' +
-      '<li>regular property visits</li>' +
-      '<li>regular support worker contact</li>' +
-      '<li>support developing independent living skills</li>' +
-      '</ul>',
+      `<p>This can be things like:</p>` +
+      `<h2  class="govuk-heading-s">Control measures</h2>${bulletList('', [
+        'external CCTV coverage and monitoring arrangements',
+        'drug or alcohol testing as part of their licence agreement',
+        'electronic monitoring or curfews',
+        'licence conditions restricting behaviour, contact or movement',
+        'regular probation oversight and multi-agency support',
+      ])}<h2 class="govuk-heading-s">Support</h2>${bulletList('', [
+        'help accessing services and benefits',
+        'planning for long-term accommodation',
+        'practical resettlement support',
+        'regular property visits',
+        'regular support worker contact',
+        'support developing independent living skills',
+      ])}`,
     questions: [
       {
         type: 'radio',
@@ -165,14 +165,16 @@ export const publicProtectionQuestionPages = (
   'higher-supervision': {
     pageTitle: 'Higher levels of supervision',
     content: `<p class="govuk-body">Some people need more intensive supervision and rehabilitation support to manage public protection risk and needs.</p>`,
-    guidance:
-      '<p>This are things like:</p>' +
-      '<ul class="govuk-list govuk-list--bullet govuk-list--spaced">' +
-      '<li>active management in a closely supervised and controlled environment to manage imminent risk of harm</li>' +
-      '<li>additional curfews and sign-in conditions</li>' +
-      '<li>being subject to an emergency recall evenings and weekends if licence conditions are breached</li>' +
-      '<li>purposeful rehabilitation work and attending relevant treatment or intervention programmes</li>' +
-      '</ul>',
+    guidance: `<p>This are things like:</p>${bulletList(
+      '',
+      [
+        'active management in a closely supervised and controlled environment to manage imminent risk of harm',
+        'additional curfews and sign-in conditions',
+        'being subject to an emergency recall evenings and weekends if licence conditions are breached',
+        'purposeful rehabilitation work and attending relevant treatment or intervention programmes',
+      ],
+      { classes: 'govuk-list--spaced' },
+    )}`,
     questions: [
       {
         type: 'radio',
@@ -283,5 +285,5 @@ export const getResultPageContent = (
             <p>You can return to the accommodation options and begin an Approved Premises (CAS1) application.</p>`,
     },
   }
-  return pageContent[serviceStatus]
+  return pageContent[serviceStatus] || { title: 'Checker', content: `Unexpected service status:"${serviceStatus}"` }
 }

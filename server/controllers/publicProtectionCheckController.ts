@@ -162,6 +162,7 @@ export default class PublicProtectionCheckController {
       }
       try {
         await this.publicProtectionCheckService.submit(token, crn, command)
+        await this.formData.remove(crn, req.session)
 
         return res.redirect(uiPaths.publicProtectionCheck.show({ crn }))
       } catch {

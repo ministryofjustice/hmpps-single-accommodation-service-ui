@@ -327,7 +327,7 @@ const contentForCas2Status = (serviceResult?: ServiceResultV2): TextOrHtmlConten
   if (serviceStatus?.includes('NOT_ELIGIBLE')) {
     if (failureReasons.length >= 2) {
       const bullets = failureReasons.map(reason => cas2NotEligibleSummaries[reason]).filter(Boolean)
-      return [htmlContent(bulletList('Not eligible due to:', bullets))]
+      return [htmlContent(bulletList('Not eligible due to:', bullets, { classes: 'govuk-!-margin-bottom-0' }))]
     }
 
     return failureReasons
@@ -355,10 +355,11 @@ const contentForCas3Status = (
     case 'CAS3_CANNOT_START_YET_SUBMIT_DTR_CRS':
       return [
         htmlContent(
-          bulletList('Before you can make a CAS3 referral, you need to:', [
-            'Add DTR referral details',
-            'Submit a CRS referral',
-          ]),
+          bulletList(
+            'Before you can make a CAS3 referral, you need to:',
+            ['Add DTR referral details', 'Submit a CRS referral'],
+            { classes: 'govuk-!-margin-bottom-0' },
+          ),
         ),
       ]
     case 'CAS3_CANNOT_START_YET_SUBMIT_CRS_ACCOMMODATION':
@@ -366,10 +367,11 @@ const contentForCas3Status = (
     case 'CAS3_CANNOT_START_YET_SUBMIT_DTR_CRS_ACCOMMODATION':
       return [
         htmlContent(
-          bulletList('Before you can make a CAS3 referral, you need to:', [
-            'Add DTR referral details',
-            'Submit a CRS accommodation referral',
-          ]),
+          bulletList(
+            'Before you can make a CAS3 referral, you need to:',
+            ['Add DTR referral details', 'Submit a CRS accommodation referral'],
+            { classes: 'govuk-!-margin-bottom-0' },
+          ),
         ),
       ]
     case 'CAS3_BEDSPACE_OFFERED':

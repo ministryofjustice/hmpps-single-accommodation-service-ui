@@ -32,7 +32,7 @@ describe('status tags', () => {
         tag: { text: 'Upstream', colour: 'grey' },
       },
       {
-        statuses: ['PPC_NOT_REQUIRED', 'CRS_NOT_REQUIRED', 'DTR_NOT_REQUIRED'],
+        statuses: ['CRS_NOT_REQUIRED', 'DTR_NOT_REQUIRED'],
         tag: { text: 'Not required', colour: 'grey' },
       },
       {

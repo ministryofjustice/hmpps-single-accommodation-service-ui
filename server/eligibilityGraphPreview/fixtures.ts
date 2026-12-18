@@ -178,7 +178,6 @@ export const exampleApplications = (status: ServiceResultV2['serviceStatus']) =>
     'CAS2_NOT_ELIGIBLE',
     'CAS3_NOT_ELIGIBLE',
     'PA_NOT_ELIGIBLE',
-    'PPC_NOT_REQUIRED',
     'DTR_NOT_REQUIRED',
     'CRS_NOT_REQUIRED',
     'PPC_UPSTREAM_ERROR',

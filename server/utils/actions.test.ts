@@ -41,7 +41,7 @@ describe('action utilities', () => {
     })
     const eligibility = (): EligibilityV2Dto => ({
       crn: 'X123456',
-      ppc: result('PPC_NOT_REQUIRED'),
+      ppc: result('PPC_NOT_STARTED'),
       cas1: result('CAS1_SUBMITTED'),
       cas2: result('CAS2_SUBMITTED'),
       cas3: result('CAS3_SUBMITTED'),

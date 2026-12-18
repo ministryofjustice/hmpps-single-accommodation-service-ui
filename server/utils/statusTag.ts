@@ -5,7 +5,7 @@ import { StatusTag } from '@sas/ui'
 export const serviceStatusTag = (status?: ServiceResultV2['serviceStatus']): StatusTag =>
   ({
     PPC_NOT_STARTED: { text: 'PPC not started', colour: 'orange' },
-    PPC_NOT_REQUIRED: { text: 'Not required', colour: 'grey' },
+    PPC_HIDE: { text: 'Hidden', colour: 'grey' },
     PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED_OTHER_MEASURES: {
       text: 'PPC completed (public protection required, other measures)',
       colour: 'green',
@@ -19,6 +19,7 @@ export const serviceStatusTag = (status?: ServiceResultV2['serviceStatus']): Sta
       colour: 'green',
     },
     PPC_UPSTREAM_ERROR: { text: 'Upstream', colour: 'grey' },
+    CAS1_HIDE: { text: 'Hidden', colour: 'grey' },
     CAS1_PLACEMENT_BOOKED: { text: 'Placement booked', colour: 'green' },
     CAS1_UPCOMING: { text: 'Upcoming', colour: 'yellow' },
     CAS1_NOT_STARTED: { text: 'Not started', colour: 'orange' },
@@ -36,6 +37,7 @@ export const serviceStatusTag = (status?: ServiceResultV2['serviceStatus']): Sta
     CAS1_ARRIVED: { text: 'Arrived', colour: 'green' },
     CAS1_NOT_ELIGIBLE: { text: 'Not eligible', colour: 'grey' },
     CAS1_UPSTREAM_ERROR: { text: 'Upstream', colour: 'grey' },
+    CAS2_HIDE: { text: 'Hidden', colour: 'grey' },
     CAS2_OFFER_DECLINED_OR_WITHDRAWN: { text: 'Offer declined or withdrawn', colour: 'orange' },
     CAS2_SUBMITTED: { text: 'Submitted', colour: 'yellow' },
     CAS2_NOT_STARTED: { text: 'Not started', colour: 'orange' },
@@ -54,6 +56,7 @@ export const serviceStatusTag = (status?: ServiceResultV2['serviceStatus']): Sta
     CAS2_UPSTREAM_ERROR: { text: 'Upstream', colour: 'grey' },
     CAS3_NOT_ARRIVED: { text: 'Not arrived', colour: 'orange' },
     CAS3_SUBMITTED: { text: 'Submitted', colour: 'yellow' },
+    CAS3_HIDE: { text: 'Hidden', colour: 'grey' },
     CAS3_UPCOMING: { text: 'Upcoming', colour: 'yellow' },
     CAS3_NOT_STARTED: { text: 'Not started', colour: 'orange' },
     CAS3_NOT_STARTED_NEW: { text: 'Not started', colour: 'orange' },

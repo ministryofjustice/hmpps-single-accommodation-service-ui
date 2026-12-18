@@ -1,0 +1,21 @@
+{% extends "pages/public-protection-check/layout.njk" %}
+
+{% set subHeading %}
+ <h2 class="govuk-heading-m">What happens next</h2>
+{% endset %}
+
+{% block content %}
+  {{ super() }}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-one-half">
+      {{ content | safe }}
+      <p><a class="govuk-body govuk-link govuk-link--no-visited-state" href="{{ surveyLink }}">What did you think of these questions?</a> (Takes 60 seconds)</p>
+      {{
+        govukButton({
+            text: "Return to accommodation options",
+            href: casePageLink
+        })
+      }}
+    </div>
+  </div>
+{% endblock %}

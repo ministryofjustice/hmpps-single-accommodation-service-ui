@@ -7,6 +7,7 @@ const dutyToReferPath = casesPath.path(':crn/dtr')
 const externalReferralsPath = casesPath.path(':crn/external-referrals')
 const eligibilityOverridePath = casesPath.path(':crn/eligibility-override')
 const customListPath = path('/custom-list')
+const publicProtectionPath = casesPath.path(':crn/public-protection')
 
 export default {
   cases: {
@@ -63,5 +64,12 @@ export default {
   },
   eligibilityOverride: {
     index: eligibilityOverridePath,
+  },
+  publicProtectionCheck: {
+    start: publicProtectionPath.path('start'),
+    questions: publicProtectionPath.path(':page'),
+    root: publicProtectionPath,
+    checkYourAnswers: publicProtectionPath.path('check-your-answers'),
+    show: publicProtectionPath,
   },
 }

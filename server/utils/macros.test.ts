@@ -11,6 +11,7 @@ import {
   textBlock,
   textField,
   tierScoreTag,
+  bulletList,
 } from './macros'
 import { sexualOffenceTags } from './sexualOffenceTags'
 
@@ -202,6 +203,15 @@ describe('Macros', () => {
           errors: { testField: { text: 'Some terrible error' } },
         }),
       ).toMatchSnapshot()
+    })
+  })
+
+  describe('bulletList', () => {
+    it('renders a bullet list', () => {
+      expect(bulletList('summary text', ['item1', 'item2'], { classes: 'govuk-!-margin-bottom-0' })).toMatchSnapshot()
+    })
+    it('renders an ordered bullet list', () => {
+      expect(bulletList('summary text', ['item1', 'item2'], { ordered: true })).toMatchSnapshot()
     })
   })
 })

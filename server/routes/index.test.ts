@@ -12,6 +12,7 @@ import ExternalReferralsController from '../controllers/externalReferralsControl
 import CustomListController from '../controllers/customListController'
 import ApplicationsController from '../controllers/applicationsController'
 import EligibilityOverrideController from '../controllers/eligibilityOverrideController'
+import PublicProtectionCheckController from '../controllers/publicProtectionCheckController'
 
 const mockHandler = jest.fn(() => (req: Request, res: Response) => res.send('ok'))
 
@@ -95,6 +96,15 @@ const eligibilityOverrideController = mock<EligibilityOverrideController>({
   submit: mockHandler,
 })
 
+const publicProtectionCheckController = mock<PublicProtectionCheckController>({
+  start: mockHandler,
+  questionShow: mockHandler,
+  questionSave: mockHandler,
+  checkYourAnswers: mockHandler,
+  submit: mockHandler,
+  show: mockHandler,
+})
+
 jest.mock('../controllers', () => ({
   controllers: () => ({
     casesController,
@@ -106,6 +116,7 @@ jest.mock('../controllers', () => ({
     customListController,
     applicationsController,
     eligibilityOverrideController,
+    publicProtectionCheckController,
   }),
 }))
 

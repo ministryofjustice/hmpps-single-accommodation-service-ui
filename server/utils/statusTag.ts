@@ -4,20 +4,12 @@ import { StatusTag } from '@sas/ui'
 // eslint-disable-next-line import/prefer-default-export
 export const serviceStatusTag = (status?: ServiceResultV2['serviceStatus']): StatusTag =>
   ({
-    PPC_NOT_STARTED: { text: 'PPC not started', colour: 'orange' },
+    PPC_NOT_STARTED: { text: 'Not started', colour: 'orange' },
+    PPC_NOT_REQUIRED: { text: 'Not required', colour: 'grey' },
     PPC_HIDE: { text: 'Hidden', colour: 'grey' },
-    PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED_OTHER_MEASURES: {
-      text: 'PPC completed (public protection required, other measures)',
-      colour: 'green',
-    },
-    PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED_ENHANCED_SUPERVISION: {
-      text: 'PPC completed (public protection required, enhanced supervision)',
-      colour: 'green',
-    },
-    PPC_COMPLETED_PUBLIC_PROTECTION_NOT_REQUIRED: {
-      text: 'PPC completed (public protection not required)',
-      colour: 'green',
-    },
+    PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED_OTHER_MEASURES: { text: 'Completed', colour: 'green' },
+    PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED_ENHANCED_SUPERVISION: { text: 'Completed', colour: 'green' },
+    PPC_COMPLETED_PUBLIC_PROTECTION_NOT_REQUIRED: { text: 'Completed', colour: 'green' },
     PPC_UPSTREAM_ERROR: { text: 'Upstream', colour: 'grey' },
     CAS1_HIDE: { text: 'Hidden', colour: 'grey' },
     CAS1_PLACEMENT_BOOKED: { text: 'Placement booked', colour: 'green' },

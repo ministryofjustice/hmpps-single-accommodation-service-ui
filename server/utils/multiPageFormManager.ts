@@ -13,12 +13,13 @@ export default class MultiPageFormManager<K extends keyof MultiPageFormData> {
     itemKey: T,
     session: Request['session'],
     updateData: Partial<MultiPageFormData[K][T]>,
+    replace = false,
   ): Promise<MultiPageFormData[K][T]> {
     session.multiPageFormData = session.multiPageFormData || {}
     session.multiPageFormData[this.sessionKey] = session.multiPageFormData[this.sessionKey] || {}
 
     session.multiPageFormData[this.sessionKey][itemKey] = {
-      ...this.get(itemKey, session),
+      ...(replace ? {} : this.get(itemKey, session)),
       ...updateData,
     }
 

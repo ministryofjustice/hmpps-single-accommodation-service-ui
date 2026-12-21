@@ -24,3 +24,4 @@ export { default as proposedAccommodationArrivalCommandFactory } from './propose
 export { default as externalReferralCommandFactory } from './externalReferralCommand'
 export { default as externalReferralSubmissionFactory } from './externalReferralSubmission'
 export { default as externalReferralFactory } from './externalReferral'
+export { default as questionPageFactory } from './questionPage'

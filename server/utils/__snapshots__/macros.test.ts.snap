@@ -178,6 +178,25 @@ exports[`Macros Status Tag renders a status tag with given colour 1`] = `"<stron
 
 exports[`Macros Status Tag renders a status tag with the default colour 1`] = `"<strong class="govuk-tag">Baz</strong>"`;
 
+exports[`Macros bulletList renders a bullet list 1`] = `
+"<p class="govuk-body govuk-!-margin-bottom-0">summary text</p>
+      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+        
+      <li>item1</li>
+      <li>item2</li>
+      </ul>"
+`;
+
+exports[`Macros bulletList renders an ordered bullet list 1`] = `
+"<p class="govuk-body govuk-!-margin-bottom-0">summary text</p>
+      <ol class="govuk-list govuk-list--number ">
+        
+      <li>item1</li>
+      <li>item2</li>
+      </ol>
+    "
+`;
+
 exports[`Macros govukDetails renders a details component with the given summary and text 1`] = `
 "<details class="govuk-details govuk-!-margin-bottom-1">
   <summary class="govuk-details__summary">

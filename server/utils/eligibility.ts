@@ -409,13 +409,6 @@ const detailsForCas2Status = (
       submittedApplication?.submittedAt ? formatDateAndDaysAgo(submittedApplication.submittedAt) : undefined,
     )
   const submittedByRow = () => summaryListRow('Submitted by', createdBy.name)
-  const arrivedRow = () =>
-    summaryListRow(
-      'Marked as arrived by',
-      submittedApplication.markedAsArrived
-        ? `${submittedApplication.markedAsArrived.arrivedByName} (${formatDate(submittedApplication.markedAsArrived.dateTime, 'days ago/in')})`
-        : undefined,
-    )
 
   switch (serviceResult.serviceStatus) {
     case 'CAS2_NOT_SUBMITTED':
@@ -433,7 +426,7 @@ const detailsForCas2Status = (
     case 'CAS2_WITHDRAWN':
       return [submittedRow(), submittedByRow()]
     case 'CAS2_ARRIVED':
-      return [submittedRow(), submittedByRow(), arrivedRow()]
+      return [submittedRow(), submittedByRow()]
     case 'CAS2_OFFER_DECLINED_OR_WITHDRAWN':
       return [
         summaryListRow('Reason', submittedApplication?.offerDeclinedReason ?? undefined),

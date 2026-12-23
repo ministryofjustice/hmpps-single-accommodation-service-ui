@@ -4,5 +4,5 @@
 
 export type BulkRefreshCasesByCrnCommand = {
   crns: Array<string>
-  dryRun: boolean
+  dryRun?: boolean
 }

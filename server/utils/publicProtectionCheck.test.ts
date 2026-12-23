@@ -131,7 +131,6 @@ describe('publicProtectionCheck', () => {
       'PPC_COMPLETED_PUBLIC_PROTECTION_NOT_REQUIRED',
       'PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED_OTHER_MEASURES',
       'PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED_ENHANCED_SUPERVISION',
-      'PPC_HIDE', // to test the default case
     ]
 
     it.each(pageNames)('content for %s', pageName => {

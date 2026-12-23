@@ -4,5 +4,5 @@
 
 export type ArchiveCasesByCrnCommand = {
   crns: Array<string>
-  dryRun: boolean
+  dryRun?: boolean
 }

@@ -3,5 +3,5 @@
 /* tslint:disable */
 
 export type BulkRefreshAllCasesCommand = {
-  dryRun: boolean
+  dryRun?: boolean
 }

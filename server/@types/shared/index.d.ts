@@ -57,7 +57,6 @@ export type { Cas1ServiceResultWrapper } from './models/Cas1ServiceResultWrapper
 export type { Cas1StaffDto } from './models/Cas1StaffDto'
 export type { Cas2ApplicationDto } from './models/Cas2ApplicationDto'
 export type { Cas2ArrivalDto } from './models/Cas2ArrivalDto'
-export type { Cas2MarkedAsArrivedDto } from './models/Cas2MarkedAsArrivedDto'
 export type { Cas2ServiceResultWrapper } from './models/Cas2ServiceResultWrapper'
 export type { Cas2StaffDto } from './models/Cas2StaffDto'
 export type { Cas2SubmittedApplicationSummaryDto } from './models/Cas2SubmittedApplicationSummaryDto'

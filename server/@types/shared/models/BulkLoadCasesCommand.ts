@@ -4,5 +4,5 @@
 
 export type BulkLoadCasesCommand = {
   teamCodes: Array<string>
-  dryRun: boolean
+  dryRun?: boolean
 }

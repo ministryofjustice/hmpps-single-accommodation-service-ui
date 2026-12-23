@@ -41,6 +41,7 @@ export type ServiceResultV2 = {
     | 'CAS2_AWAITING_ARRIVAL'
     | 'CAS2_WITHDRAWN'
     | 'CAS2_NOT_ELIGIBLE'
+    | 'CAS2_ARRIVED'
     | 'CAS2_UPSTREAM_ERROR'
     | 'CAS3_NOT_ARRIVED'
     | 'CAS3_SUBMITTED'
@@ -106,5 +107,6 @@ export type ServiceResultV2 = {
     | 'CAS1_NOT_STARTABLE'
     | 'NO_PPC_ANSWERS'
     | 'CAS1_STARTABLE'
+    | 'NOT_IN_PRISON_OR_CAS1_ACCOMMODATION'
   >
 }

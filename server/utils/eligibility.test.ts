@@ -786,11 +786,6 @@ describe('cas2 status card', () => {
       const submittedApplication: Cas2SubmittedApplicationSummaryDto = {
         latestAssessmentStatus: 'AWAITING_ARRIVAL',
         submittedAt: '2026-11-01',
-        markedAsArrived: {
-          dateTime: '2026-11-02T12:34:56',
-          arrivedByName: 'Bob Smith',
-          arrivedByUsername: 'BobSmith',
-        },
       }
 
       const application: Cas2ApplicationDto = { ...cas2Application, submittedApplication }

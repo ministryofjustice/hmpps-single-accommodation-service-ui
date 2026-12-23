@@ -657,14 +657,6 @@ exports[`cas2 status card details renders details for an ARRIVED status 1`] = `
       "text": "Joe Bloggs",
     },
   },
-  {
-    "key": {
-      "text": "Marked as arrived by",
-    },
-    "value": {
-      "text": "Bob Smith (in 93 days)",
-    },
-  },
 ]
 `;
 

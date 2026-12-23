@@ -29,13 +29,6 @@ exports[`publicProtectionCheck getResultPageContent content for PPC_COMPLETED_PU
 }
 `;
 
-exports[`publicProtectionCheck getResultPageContent content for PPC_HIDE: PPC_HIDE 1`] = `
-{
-  "content": "Unexpected service status:"PPC_HIDE"",
-  "title": "Checker",
-}
-`;
-
 exports[`publicProtectionCheck publicProtectionQuestionPages page data should match snapshot 1`] = `
 {
   "higher-supervision": {

@@ -45,7 +45,7 @@ jobs:
 
       - name: Publish smoke test report
         if: ${{ !cancelled() }}
-        uses: ctrf-io/github-test-reporter@15e755e3b91ecb55ad8f58428be50691d30d4c41 # v1
+        uses: ctrf-io/github-test-reporter@fdea40942e2afa76f3e6c21a5c411f934c2a0404 # v1
         with:
           report-path: './test_results/e2e/ctrf/*.json'
           summary-report: true

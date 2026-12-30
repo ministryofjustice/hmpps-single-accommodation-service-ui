@@ -1005,10 +1005,110 @@ exports[`eligibilityStatusCard for cas1 renders a NOT_ARRIVED status card 1`] = 
 exports[`eligibilityStatusCard for cas1 renders a NOT_ELIGIBLE status card 1`] = `
 {
   "blocked": false,
-  "content": undefined,
+  "content": [],
   "details": [],
   "heading": "Approved Premises (CAS1)",
   "hint": "Tier not eligible for this level of supervision.",
+  "inactive": true,
+  "links": undefined,
+  "status": {
+    "colour": "grey",
+    "text": "Not eligible",
+  },
+}
+`;
+
+exports[`eligibilityStatusCard for cas1 renders a NOT_ELIGIBLE, Neither in prison or AP status card 1`] = `
+{
+  "blocked": false,
+  "content": [
+    {
+      "text": "The person must be either in prison or an AP.",
+    },
+  ],
+  "details": [],
+  "heading": "Approved Premises (CAS1)",
+  "hint": undefined,
+  "inactive": true,
+  "links": undefined,
+  "status": {
+    "colour": "grey",
+    "text": "Not eligible",
+  },
+}
+`;
+
+exports[`eligibilityStatusCard for cas1 renders a NOT_ELIGIBLE, No PPC answers status card 1`] = `
+{
+  "blocked": false,
+  "content": [
+    {
+      "text": "Checks must be completed first.",
+    },
+  ],
+  "details": [],
+  "heading": "Approved Premises (CAS1)",
+  "hint": undefined,
+  "inactive": true,
+  "links": undefined,
+  "status": {
+    "colour": "grey",
+    "text": "Not eligible",
+  },
+}
+`;
+
+exports[`eligibilityStatusCard for cas1 renders a NOT_ELIGIBLE, No ROSH level status card 1`] = `
+{
+  "blocked": false,
+  "content": [
+    {
+      "text": "The person has no ROSH level.",
+    },
+  ],
+  "details": [],
+  "heading": "Approved Premises (CAS1)",
+  "hint": undefined,
+  "inactive": true,
+  "links": undefined,
+  "status": {
+    "colour": "grey",
+    "text": "Not eligible",
+  },
+}
+`;
+
+exports[`eligibilityStatusCard for cas1 renders a NOT_ELIGIBLE, No imminent risk status card 1`] = `
+{
+  "blocked": false,
+  "content": [
+    {
+      "text": "No imminent risk of serious harm on release.",
+    },
+  ],
+  "details": [],
+  "heading": "Approved Premises (CAS1)",
+  "hint": undefined,
+  "inactive": true,
+  "links": undefined,
+  "status": {
+    "colour": "grey",
+    "text": "Not eligible",
+  },
+}
+`;
+
+exports[`eligibilityStatusCard for cas1 renders a NOT_ELIGIBLE, Risk can be managed with other measures status card 1`] = `
+{
+  "blocked": false,
+  "content": [
+    {
+      "text": "Risk on release can be managed with control measures and support.",
+    },
+  ],
+  "details": [],
+  "heading": "Approved Premises (CAS1)",
+  "hint": undefined,
   "inactive": true,
   "links": undefined,
   "status": {
@@ -1797,6 +1897,66 @@ exports[`eligibilityStatusCard for cas2 renders a NOT_ELIGIBLE under 18 status c
 }
 `;
 
+exports[`eligibilityStatusCard for cas2 renders a NOT_ELIGIBLE, CAS1 startable status card 1`] = `
+{
+  "blocked": false,
+  "content": [
+    {
+      "text": "A CAS1 application can be started.",
+    },
+  ],
+  "details": [],
+  "heading": "Short-term accommodation (CAS2)",
+  "hint": undefined,
+  "inactive": true,
+  "links": undefined,
+  "status": {
+    "colour": "grey",
+    "text": "Not eligible",
+  },
+}
+`;
+
+exports[`eligibilityStatusCard for cas2 renders a NOT_ELIGIBLE, Needs CAS1 status card 1`] = `
+{
+  "blocked": false,
+  "content": [
+    {
+      "text": "Risk on release requires enhanced levels of supervision.",
+    },
+  ],
+  "details": [],
+  "heading": "Short-term accommodation (CAS2)",
+  "hint": undefined,
+  "inactive": true,
+  "links": undefined,
+  "status": {
+    "colour": "grey",
+    "text": "Not eligible",
+  },
+}
+`;
+
+exports[`eligibilityStatusCard for cas2 renders a NOT_ELIGIBLE, ROSH too low status card 1`] = `
+{
+  "blocked": false,
+  "content": [
+    {
+      "text": "The person's ROSH level is too low.",
+    },
+  ],
+  "details": [],
+  "heading": "Short-term accommodation (CAS2)",
+  "hint": undefined,
+  "inactive": true,
+  "links": undefined,
+  "status": {
+    "colour": "grey",
+    "text": "Not eligible",
+  },
+}
+`;
+
 exports[`eligibilityStatusCard for cas2 renders a NOT_STARTED status card 1`] = `
 {
   "blocked": false,
@@ -2301,10 +2461,70 @@ exports[`eligibilityStatusCard for cas3 renders a CANNOT_START_YET, both DTR and
 exports[`eligibilityStatusCard for cas3 renders a NOT_ELIGIBLE status card 1`] = `
 {
   "blocked": false,
-  "content": undefined,
+  "content": [],
   "details": [],
   "heading": "Transitional accommodation (CAS3)",
-  "hint": "Not at risk of homelessness.",
+  "hint": undefined,
+  "inactive": true,
+  "links": undefined,
+  "status": {
+    "colour": "grey",
+    "text": "Not eligible",
+  },
+}
+`;
+
+exports[`eligibilityStatusCard for cas3 renders a NOT_ELIGIBLE, CAS1 startable status card 1`] = `
+{
+  "blocked": false,
+  "content": [
+    {
+      "text": "A CAS1 application can be started.",
+    },
+  ],
+  "details": [],
+  "heading": "Transitional accommodation (CAS3)",
+  "hint": undefined,
+  "inactive": true,
+  "links": undefined,
+  "status": {
+    "colour": "grey",
+    "text": "Not eligible",
+  },
+}
+`;
+
+exports[`eligibilityStatusCard for cas3 renders a NOT_ELIGIBLE, Needs CAS1 status card 1`] = `
+{
+  "blocked": false,
+  "content": [
+    {
+      "text": "Risk on release requires enhanced levels of supervision.",
+    },
+  ],
+  "details": [],
+  "heading": "Transitional accommodation (CAS3)",
+  "hint": undefined,
+  "inactive": true,
+  "links": undefined,
+  "status": {
+    "colour": "grey",
+    "text": "Not eligible",
+  },
+}
+`;
+
+exports[`eligibilityStatusCard for cas3 renders a NOT_ELIGIBLE, ROSH too low status card 1`] = `
+{
+  "blocked": false,
+  "content": [
+    {
+      "text": "The person's ROSH level is too low.",
+    },
+  ],
+  "details": [],
+  "heading": "Transitional accommodation (CAS3)",
+  "hint": undefined,
   "inactive": true,
   "links": undefined,
   "status": {
@@ -2317,10 +2537,14 @@ exports[`eligibilityStatusCard for cas3 renders a NOT_ELIGIBLE status card 1`] =
 exports[`eligibilityStatusCard for cas3 renders a NOT_ELIGIBLE, incorrect current accommodation status card 1`] = `
 {
   "blocked": false,
-  "content": undefined,
+  "content": [
+    {
+      "text": "Only for prison leavers, move on from Approved premises or CAS2.",
+    },
+  ],
   "details": [],
   "heading": "Transitional accommodation (CAS3)",
-  "hint": "Only for prison leavers, move on from Approved premises or CAS2.",
+  "hint": undefined,
   "inactive": true,
   "links": undefined,
   "status": {
@@ -2408,6 +2632,91 @@ exports[`eligibilityStatusCard for cas3 renders a UPCOMING status card 1`] = `
   "status": {
     "colour": "yellow",
     "text": "Upcoming",
+  },
+}
+`;
+
+exports[`eligibilityStatusCard for ppc renders a NOT_ELIGIBLE status card 1`] = `
+{
+  "content": [
+    {
+      "text": "You do not need to complete checks for this person as they are not eligible for CAS1.",
+    },
+  ],
+  "heading": "CAS applications",
+  "links": [],
+  "status": {
+    "colour": "grey",
+    "text": "Not required",
+  },
+}
+`;
+
+exports[`eligibilityStatusCard for ppc renders a PPC_COMPLETED_PUBLIC_PROTECTION_NOT_REQUIRED status card 1`] = `
+{
+  "content": [
+    {
+      "text": "This informs suitability for CAS services.",
+    },
+  ],
+  "heading": "No imminent risk of serious harm on release",
+  "links": [],
+  "status": {
+    "colour": "green",
+    "text": "Completed",
+  },
+}
+`;
+
+exports[`eligibilityStatusCard for ppc renders a PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED_ENHANCED_SUPERVISION status card 1`] = `
+{
+  "content": [
+    {
+      "text": "This informs suitability for CAS services.",
+    },
+  ],
+  "heading": "Risk on release requires enhanced levels of supervision",
+  "links": [],
+  "status": {
+    "colour": "green",
+    "text": "Completed",
+  },
+}
+`;
+
+exports[`eligibilityStatusCard for ppc renders a PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED_OTHER_MEASURES status card 1`] = `
+{
+  "content": [
+    {
+      "text": "This informs suitability for CAS services.",
+    },
+  ],
+  "heading": "Risk on release can be managed with control measures and support",
+  "links": [],
+  "status": {
+    "colour": "green",
+    "text": "Completed",
+  },
+}
+`;
+
+exports[`eligibilityStatusCard for ppc renders a PPC_NOT_STARTED status card 1`] = `
+{
+  "content": [
+    {
+      "text": "Consider risk and placement needs before you start a CAS application.",
+    },
+  ],
+  "heading": "CAS applications",
+  "links": [
+    {
+      "href": "/cases/X123456/public-protection/start",
+      "text": "Start checks",
+    },
+  ],
+  "status": {
+    "colour": "orange",
+    "text": "Not started",
   },
 }
 `;

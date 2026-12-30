@@ -39,14 +39,6 @@ const cas1WithdrawalReasonLabels: Record<string, string> = {
   RELATED_PLACEMENT_APPLICATION_WITHDRAWN: 'The related placement application was withdrawn',
 }
 
-const isHiddenForFailureReason = (
-  serviceResult: ServiceResultV2 | undefined,
-  reasons: ServiceResultV2['failureReasons'],
-): boolean =>
-  serviceResult !== undefined &&
-  serviceResult.serviceStatus.includes('NOT_ELIGIBLE') &&
-  (serviceResult.failureReasons?.some(reason => reasons.includes(reason)) ?? false)
-
 export const linksForCas1Status = (serviceResult?: ServiceResultV2): Link[] => {
   const { serviceStatus, url } = serviceResult || {}
 
@@ -179,15 +171,7 @@ const hintForCas2Status = (serviceResult?: ServiceResultV2): string | undefined 
 }
 
 const hintForCas3Status = (serviceResult?: ServiceResultV2): string | undefined => {
-  const { serviceStatus, failureReasons } = serviceResult ?? {}
-
-  if (serviceStatus === 'CAS3_NOT_ELIGIBLE') {
-    if (failureReasons.includes('INVALID_CURRENT_ACCOMMODATION_TYPE')) {
-      return 'Only for prison leavers, move on from Approved premises or CAS2.'
-    }
-
-    return 'Not at risk of homelessness.'
-  }
+  const { serviceStatus } = serviceResult ?? {}
 
   if (serviceStatus === 'CAS3_BEDSPACE_OFFERED') {
     return 'Bedspace details are sent by email'
@@ -272,7 +256,20 @@ const contentForCas1Status = (
   serviceResult?: ServiceResultV2,
   cas1Application?: Cas1ApplicationDto,
 ): TextOrHtmlContent[] => {
-  const { serviceStatus } = serviceResult ?? {}
+  const { serviceStatus, failureReasons } = serviceResult ?? {}
+
+  if (serviceStatus === 'CAS1_NOT_ELIGIBLE') {
+    if (failureReasons.length >= 2) {
+      const bullets = failureReasons.map(reason => notEligibleReasons[reason]).filter(Boolean)
+      return [htmlContent(bulletList('Not eligible due to:', bullets, { classes: 'govuk-!-margin-bottom-0' }))]
+    }
+
+    return failureReasons
+      .map(reason => notEligibleReasons[reason])
+      .filter(Boolean)
+      .map(text => textContent(text))
+      .slice(0, 1)
+  }
 
   switch (serviceStatus) {
     case 'CAS1_PLACEMENT_REQUEST_WITHDRAWN':
@@ -310,7 +307,7 @@ const cas2NotEligibleSummaries: Partial<Record<ServiceResultV2['failureReasons']
   SEXUAL_OFFENCE_REGISTRATIONS_PRESENT: 'Sexual offence history',
 }
 
-const cas2NotEligibleReasons: Partial<Record<ServiceResultV2['failureReasons'][number], string>> = {
+const notEligibleReasons: Partial<Record<ServiceResultV2['failureReasons'][number], string>> = {
   INVALID_TIER: 'Tier not eligible.',
   SEXUAL_OFFENCE_REGISTRATIONS_PRESENT: 'Not eligible due to sexual offence history.',
   UNDER_18: 'Not eligible as applicant is under 18.',
@@ -319,9 +316,18 @@ const cas2NotEligibleReasons: Partial<Record<ServiceResultV2['failureReasons'][n
   IN_CAS2_ACCOMMODATION: 'Not eligible as applicant is currently in a CAS2 property.',
   IN_COMMUNITY: 'Not eligible unless at risk of recall.',
   HAS_NEXT_ACCOMMODATION: 'Not at risk of homelessness.',
+  HAS_NO_HIGH_ROSH_LEVEL: "The person's ROSH level is too low.",
+  PPC_ENHANCED_SUPERVISION_REQUIRED: 'Risk on release requires enhanced levels of supervision.',
+  CAS1_STARTABLE: 'A CAS1 application can be started.',
+  INVALID_CURRENT_ACCOMMODATION_TYPE: 'Only for prison leavers, move on from Approved premises or CAS2.',
+  NO_PPC_ANSWERS: 'Checks must be completed first.',
+  HAS_NO_ROSH_LEVEL: 'The person has no ROSH level.',
+  NOT_IN_PRISON_OR_CAS1_ACCOMMODATION: 'The person must be either in prison or an AP.',
+  RISK_CAN_BE_MANAGED_WITH_OTHER_MEASURES: 'Risk on release can be managed with control measures and support.',
+  NO_IMMINENT_RISK: 'No imminent risk of serious harm on release.',
 }
 
-const contentForCas2Status = (serviceResult?: ServiceResultV2): TextOrHtmlContent[] => {
+const contentForNotEligible = (serviceResult?: ServiceResultV2): TextOrHtmlContent[] => {
   const { serviceStatus, failureReasons } = serviceResult ?? {}
 
   if (serviceStatus?.includes('NOT_ELIGIBLE')) {
@@ -331,7 +337,7 @@ const contentForCas2Status = (serviceResult?: ServiceResultV2): TextOrHtmlConten
     }
 
     return failureReasons
-      .map(reason => cas2NotEligibleReasons[reason])
+      .map(reason => notEligibleReasons[reason])
       .filter(Boolean)
       .map(text => textContent(text))
       .slice(0, 1)
@@ -391,6 +397,8 @@ const contentForCas3Status = (
         ),
       ]
     }
+    case 'CAS3_NOT_ELIGIBLE':
+      return contentForNotEligible(serviceResult)
     default:
       return undefined
   }
@@ -629,8 +637,6 @@ export const cas1StatusCard = ({
   serviceResult,
   cas1Application,
 }: Cas1ServiceResultWrapper): StatusCard | undefined => {
-  if (isHiddenForFailureReason(serviceResult, ['NOT_IN_PRISON_OR_CAS1_ACCOMMODATION'])) return undefined
-
   return {
     heading: 'Approved Premises (CAS1)',
     ...statusFields(serviceResult),
@@ -650,7 +656,7 @@ export const cas2StatusCard = (
   hint: hintForCas2Status(serviceResult),
   links: linksForCas2Status(serviceResult, cas2Application, crn),
   details: detailsForCas2Status(serviceResult, cas2Application),
-  content: contentForCas2Status(serviceResult),
+  content: contentForNotEligible(serviceResult),
 })
 
 export const cas3StatusCard = ({ serviceResult, cas3Application }: Cas3ServiceResultWrapper): StatusCard => ({

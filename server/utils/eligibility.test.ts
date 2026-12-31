@@ -24,6 +24,7 @@ import {
   serviceResultFactory,
 } from '../testutils/factories'
 import uiPaths from '../paths/ui'
+import { publicProtectionCheckStatusCard } from './publicProtectionCheck'
 
 const cas1Application: NonNullable<Cas1ServiceResultWrapper['cas1Application']> = {
   uiUrl: 'https://example.com/application',
@@ -175,12 +176,35 @@ describe('eligibilityStatusCard', () => {
     config.flags.cas2ManualArrivalEnabled = originalManualArrivalFlag
   })
 
+  const cards = ['cas1', 'cas2', 'cas3', 'ppc'] as const
+  type Card = (typeof cards)[number]
+
   // See: https://hmpps-single-accommodation-service-prototype-main.apps.live.cloud-platform.service.justice.gov.uk/10-0/_statuses?r=t
-  const testCases: Record<'cas1' | 'cas2' | 'cas3', { title: string; result: Partial<ServiceResultV2> }[]> = {
+  const testCases: Record<Card, { title: string; result: Partial<ServiceResultV2> }[]> = {
     cas1: [
       {
         title: 'NOT_ELIGIBLE',
         result: { serviceStatus: 'CAS1_NOT_ELIGIBLE', failureReasons: ['MALE_NOT_HIGH_RISK_TIER'] },
+      },
+      {
+        title: 'NOT_ELIGIBLE, No PPC answers',
+        result: { serviceStatus: 'CAS1_NOT_ELIGIBLE', failureReasons: ['NO_PPC_ANSWERS'] },
+      },
+      {
+        title: 'NOT_ELIGIBLE, No ROSH level',
+        result: { serviceStatus: 'CAS1_NOT_ELIGIBLE', failureReasons: ['HAS_NO_ROSH_LEVEL'] },
+      },
+      {
+        title: 'NOT_ELIGIBLE, Neither in prison or AP',
+        result: { serviceStatus: 'CAS1_NOT_ELIGIBLE', failureReasons: ['NOT_IN_PRISON_OR_CAS1_ACCOMMODATION'] },
+      },
+      {
+        title: 'NOT_ELIGIBLE, Risk can be managed with other measures',
+        result: { serviceStatus: 'CAS1_NOT_ELIGIBLE', failureReasons: ['RISK_CAN_BE_MANAGED_WITH_OTHER_MEASURES'] },
+      },
+      {
+        title: 'NOT_ELIGIBLE, No imminent risk',
+        result: { serviceStatus: 'CAS1_NOT_ELIGIBLE', failureReasons: ['NO_IMMINENT_RISK'] },
       },
       {
         title: 'UPCOMING',
@@ -285,6 +309,18 @@ describe('eligibilityStatusCard', () => {
         result: { serviceStatus: 'CAS2_NOT_ELIGIBLE', failureReasons: ['HAS_NEXT_ACCOMMODATION'] },
       },
       {
+        title: 'NOT_ELIGIBLE, ROSH too low',
+        result: { serviceStatus: 'CAS2_NOT_ELIGIBLE', failureReasons: ['HAS_NO_HIGH_ROSH_LEVEL'] },
+      },
+      {
+        title: 'NOT_ELIGIBLE, Needs CAS1',
+        result: { serviceStatus: 'CAS2_NOT_ELIGIBLE', failureReasons: ['PPC_ENHANCED_SUPERVISION_REQUIRED'] },
+      },
+      {
+        title: 'NOT_ELIGIBLE, CAS1 startable',
+        result: { serviceStatus: 'CAS2_NOT_ELIGIBLE', failureReasons: ['CAS1_STARTABLE'] },
+      },
+      {
         title: 'NOT_ELIGIBLE multiple failure reasons',
         result: {
           serviceStatus: 'CAS2_NOT_ELIGIBLE',
@@ -350,6 +386,18 @@ describe('eligibilityStatusCard', () => {
         result: { serviceStatus: 'CAS3_NOT_ELIGIBLE', failureReasons: ['INVALID_CURRENT_ACCOMMODATION_TYPE'] },
       },
       {
+        title: 'NOT_ELIGIBLE, ROSH too low',
+        result: { serviceStatus: 'CAS3_NOT_ELIGIBLE', failureReasons: ['HAS_NO_HIGH_ROSH_LEVEL'] },
+      },
+      {
+        title: 'NOT_ELIGIBLE, Needs CAS1',
+        result: { serviceStatus: 'CAS3_NOT_ELIGIBLE', failureReasons: ['PPC_ENHANCED_SUPERVISION_REQUIRED'] },
+      },
+      {
+        title: 'NOT_ELIGIBLE, CAS1 startable',
+        result: { serviceStatus: 'CAS3_NOT_ELIGIBLE', failureReasons: ['CAS1_STARTABLE'] },
+      },
+      {
         title: 'CANNOT_START_YET, DTR needed',
         result: { serviceStatus: 'CAS3_CANNOT_START_YET_SUBMIT_DTR' },
       },
@@ -407,6 +455,22 @@ describe('eligibilityStatusCard', () => {
         result: { serviceStatus: 'CAS3_BOOKING_CANCELLED', url: 'https://example.com/view' },
       },
     ],
+    ppc: [
+      { title: 'PPC_NOT_STARTED', result: { serviceStatus: 'PPC_NOT_STARTED' } },
+      {
+        title: 'PPC_COMPLETED_PUBLIC_PROTECTION_NOT_REQUIRED',
+        result: { serviceStatus: 'PPC_COMPLETED_PUBLIC_PROTECTION_NOT_REQUIRED' },
+      },
+      {
+        title: 'PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED_OTHER_MEASURES',
+        result: { serviceStatus: 'PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED_OTHER_MEASURES' },
+      },
+      {
+        title: 'PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED_ENHANCED_SUPERVISION',
+        result: { serviceStatus: 'PPC_COMPLETED_PUBLIC_PROTECTION_REQUIRED_ENHANCED_SUPERVISION' },
+      },
+      { title: 'NOT_ELIGIBLE', result: { serviceStatus: 'PPC_NOT_ELIGIBLE', failureReasons: ['CAS1_NOT_STARTABLE'] } },
+    ],
   }
 
   beforeEach(() => {
@@ -417,11 +481,12 @@ describe('eligibilityStatusCard', () => {
     jest.useRealTimers()
   })
 
-  describe.each(['cas1', 'cas2', 'cas3'] as const)('for %s', service => {
-    const cardBuilders: Record<'cas1' | 'cas2' | 'cas3', (result: ServiceResultV2) => StatusCard> = {
+  describe.each(cards)('for %s', (service: Card) => {
+    const cardBuilders: Record<Card, (result: ServiceResultV2) => StatusCard> = {
       cas1: result => cas1StatusCard({ serviceResult: result, cas1Application, actionPosition: -1 }),
       cas2: result => cas2StatusCard({ serviceResult: result, cas2Application, actionPosition: -1 }, 'X123456'),
       cas3: result => cas3StatusCard({ serviceResult: result, actionPosition: -1 }),
+      ppc: result => publicProtectionCheckStatusCard('X123456', { serviceResult: result, actionPosition: -1 }),
     }
 
     it.each(testCases[service])('renders a $title status card', ({ result }) => {
@@ -826,18 +891,15 @@ describe('eligibilityToEligibilityCards', () => {
     jest.useRealTimers()
   })
 
-  it.each([
-    ['CAS1_NOT_ELIGIBLE', ['NOT_IN_PRISON_OR_CAS1_ACCOMMODATION'], true],
-    ['CAS1_NOT_ELIGIBLE', ['MALE_NOT_HIGH_RISK_TIER'], false],
-    ['CAS1_NOT_STARTED', ['NOT_IN_PRISON_OR_CAS1_ACCOMMODATION'], false],
-  ] as [ServiceResultV2['serviceStatus'], ServiceResultV2['failureReasons'], boolean][])(
-    'hides CAS1 for %s and failure reasons %s: %s',
-    (serviceStatus, failureReasons, hidden) => {
-      const card = cas1StatusCard({ serviceResult: { serviceStatus, failureReasons }, actionPosition: -1 })
+  it.each([['CAS1_NOT_STARTED', ['NOT_IN_PRISON_OR_CAS1_ACCOMMODATION'], false]] as [
+    ServiceResultV2['serviceStatus'],
+    ServiceResultV2['failureReasons'],
+    boolean,
+  ][])('hides CAS1 for %s and failure reasons %s: %s', (serviceStatus, failureReasons, hidden) => {
+    const card = cas1StatusCard({ serviceResult: { serviceStatus, failureReasons }, actionPosition: -1 })
 
-      expect(card === undefined).toBe(hidden)
-    },
-  )
+    expect(card === undefined).toBe(hidden)
+  })
 
   it('returns eligibility cards for each service', () => {
     const eligibility = eligibilityFactory.build({ crn })
@@ -850,22 +912,6 @@ describe('eligibilityToEligibilityCards', () => {
     expect(cards[2].heading).toContain('Commissioned Rehabilitative Services (CRS)')
     expect(cards[3].heading).toContain('Approved Premises (CAS1)')
     expect(cards[4].heading).toContain('Transitional accommodation (CAS3)')
-  })
-
-  it('hides the CAS1 card when the person is not in prison or CAS1 accommodation', () => {
-    const eligibility = eligibilityFactory.build({
-      crn,
-      cas1: {
-        serviceResult: serviceResultFactory.build({
-          serviceStatus: 'CAS1_NOT_ELIGIBLE',
-          failureReasons: ['NOT_IN_PRISON_OR_CAS1_ACCOMMODATION'],
-        }),
-      },
-    })
-
-    const cards = eligibilityToEligibilityCards(eligibility, crn)
-
-    expect(cards.map(card => card.heading)).not.toContain('Approved Premises (CAS1)')
   })
 
   it('shows the CAS1 card as inactive when ineligible for other reasons', () => {

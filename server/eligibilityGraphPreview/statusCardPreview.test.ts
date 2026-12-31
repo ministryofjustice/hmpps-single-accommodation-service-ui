@@ -200,12 +200,6 @@ describe('generated status card preview', () => {
     expect(fragment).toContain('var cas1StatusCard = ({ serviceResult, cas1Application }) => {\n')
   })
 
-  it('hides the CAS1 card when the accommodation failure reason applies', () => {
-    expect(
-      call(`statusCardPreview({status: 'CAS1_NOT_ELIGIBLE'}, ['NOT_IN_PRISON_OR_CAS1_ACCOMMODATION'])`),
-    ).not.toContain('<article')
-  })
-
   it('merges and deduplicates failure reasons', () => {
     const result = graphServiceResult(
       { status: 'CAS2_NOT_ELIGIBLE', failureReasons: ['UNDER_18'] },

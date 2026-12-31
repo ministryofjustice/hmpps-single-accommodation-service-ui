@@ -37,6 +37,10 @@ export const publicProtectionCheckStatusCard = (
       heading: 'No imminent risk of serious harm on release',
       content: 'This informs suitability for CAS services.',
     },
+    PPC_NOT_ELIGIBLE: {
+      heading: 'CAS applications',
+      content: 'You do not need to complete checks for this person as they are not eligible for CAS1.',
+    },
   }
 
   return serviceStatus && contentMap[serviceStatus]
